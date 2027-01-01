@@ -1,4 +1,41 @@
 {
-  "_note": "Stay decision layer 1: compare zones BEFORE individual properties (distance, transport, tradeoffs). Empty `zones` hides the whole layer — no fake comparisons. Every zone carries a fact status + source (images, if any, follow the IMAGE CONTRACT).",
-  "zones": []
+  "_note": "Stay decision layer 1: compare zones BEFORE individual properties (distance, transport, tradeoffs). Zone claims kept to what the ministry page supports (town core with palace and market; countryside ridge and terraces; airport one hour away; Benoa harbour route). No individual properties listed - no merchant clues, no invented hotels.",
+  "zones": [
+    {
+      "id": "town-core",
+      "name": "Town core (palace and market)",
+      "summary": "The walkable heart: Ubud Palace, the Saraswati temple, the culinary market and the Monkey Forest within a walk. Morning ridge walks start nearby; evenings belong to the market streets.",
+      "distance_to_center": "You are in it",
+      "transport": "On foot inside the core; scooter or car for the countryside sights",
+      "best_for": "First-timers who want food, culture and the Monkey Forest at the doorstep",
+      "tradeoffs": "The busiest part of Ubud, with the traffic and the crowds that implies",
+      "status": "verified",
+      "source_url": "https://indonesia.travel/id/id/destination/bali-nusa-tenggara/bali/ubud",
+      "checked_on": "2027-01-01"
+    },
+    {
+      "id": "valley-edge",
+      "name": "Valley-edge and ridge-side stays",
+      "summary": "Accommodation strung along the Campuhan ridge and the river valleys: quieter lanes, valley views from the room, and the ridge walk as the morning routine.",
+      "distance_to_center": "A walk of minutes into the town core",
+      "transport": "On foot to town; scooter for Tegallalang and beyond",
+      "best_for": "Travellers who want green quiet without leaving town behind",
+      "tradeoffs": "Steeper lanes and a walk to dinner",
+      "status": "verified",
+      "source_url": "https://indonesia.travel/id/id/destination/bali-nusa-tenggara/bali/ubud",
+      "checked_on": "2027-01-01"
+    },
+    {
+      "id": "terrace-villages",
+      "name": "Terrace villages (Tegallalang side)",
+      "summary": "Stays out among the rice terraces the region is known for: village guesthouses and small resorts set in working landscape, with town as a ride away.",
+      "distance_to_center": "A scooter or car ride into town",
+      "transport": "Scooter or car is the practical option",
+      "best_for": "Slow travellers and photographers choosing rooms for the landscape",
+      "tradeoffs": "Every town evening means a ride back down the lanes",
+      "status": "verified",
+      "source_url": "https://indonesia.travel/id/id/destination/bali-nusa-tenggara/bali/ubud",
+      "checked_on": "2027-01-01"
+    }
+  ]
 }

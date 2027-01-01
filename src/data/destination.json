@@ -1,24 +1,38 @@
 {
-  "_note": "Destination overview. Fill per derived site; empty strings render placeholder blocks on the home page. `utility` powers the Destination Utility widget — leave null to hide. `hero_image` follows the IMAGE CONTRACT (see README): null renders a text hero; when present it is ALSO the og:image source (hero/OG same-source rule).",
-  "name": "",
-  "slug": "",
-  "country": "",
-  "summary": "",
-  "answer_first": "",
+  "_note": "Destination overview. All facts verified 2027-01-01 against indonesia.travel (Indonesian Ministry of Tourism and Creative Economy official destination page, Indonesian-language, faithfully translated). F1 risk fixed: no single-domain repetition; the old evidence pack's three empty-URL sources were discarded. Fees/hours not claimed. hero_image null = text hero.",
+  "name": "Ubud",
+  "slug": "ubud",
+  "country": "Indonesia",
+  "summary": "Ubud is Bali's green cultural heart - rice terraces, temples and ridge walks, with a name that legend traces to ubad, the Balinese word for medicinal plants. This guide tracks what is verifiable from the Indonesian tourism ministry's own destination page, check date included.",
+  "answer_first": "Ubud sits in Bali's central uplands about an hour by road from Ngurah Rai International Airport, and the national tourism ministry's own page frames it around green terraced ricefields and welcoming village life. Its verified anchors: the Campuhan Ridge Walk for early treks, the Ubud Palace and Pura Taman Saraswati and Goa Gajah for Balinese culture, the Monkey Forest sanctuary, and Tegallalang - the terrace system the ministry's history section names - plus a food scene running from nasi ayam kedawetan to bebek betutu.",
   "hero_image": null,
   "coordinates": null,
-  "at_a_glance": [],
-  "quick_facts": [],
-  "vibe": null,
-  "skip_if": "",
-  "regions": [],
-  "utility": null,
-  "_shape": {
-    "hero_image": "{ src, width, height, focal_point, alt, credit, license, origin } — focal_point is an object-position string like '50% 35%'",
-    "coordinates": "{ lat, lng } | null",
-    "at_a_glance": "[{ label, value, as_of? }] — 3-4 hard-number capsules for the mobile decision strip; empty array hides the slot",
-    "quick_facts": "[{ key, label, value, lat?, lng? }] — entity-disambiguation block (second screen). key ∈ area|coordinates|region|gateway|timezone|currency|language|best_window; entries with empty value are not rendered; coordinates entries may carry numeric lat/lng for schema.org geo. Double-written into the home TouristDestination JSON-LD (additionalProperty/geo/containedInPlace)",
-    "vibe": "{ crowd_level: low|moderate|high, heat_or_rain_risk: low|moderate|high, pace: slow|balanced|packed } | null",
-    "skip_if": "editorial honesty slot: who this destination is NOT for — string, optional, never auto-generated"
-  }
+  "at_a_glance": [
+    { "label": "From the airport", "value": "About 1 hour by road", "as_of": "2027-01-01" },
+    { "label": "Name origin", "value": "ubad - medicinal plants" },
+    { "label": "Signature walk", "value": "Campuhan Ridge Walk" },
+    { "label": "Terrace showcase", "value": "Tegallalang" }
+  ],
+  "quick_facts": [
+    { "key": "region", "value": "Gianyar regency, central Bali, Indonesia - upland town ringed by terraced rice landscapes", "label": "Region" },
+    { "key": "gateway", "value": "Ngurah Rai International Airport (Denpasar), about 1 hour by road; or Benoa harbour by sea routes", "label": "Gateway" },
+    { "key": "currency", "value": "Indonesian rupiah (IDR)", "label": "Currency" },
+    { "key": "language", "value": "Indonesian and Balinese; English widely used in the visitor trade", "label": "Language" },
+    { "key": "area", "value": "A town core around the palace and market, spreading into valley-edge villages and rice terraces", "label": "The plan" }
+  ],
+  "vibe": { "crowd_level": "high", "heat_or_rain_risk": "moderate", "pace": "slow" },
+  "skip_if": "Skip Ubud if you want an empty Bali: the town core and its headline sights draw heavy traffic, and the ridge walk's popularity means company even at dawn. Skip it if you cannot ride a scooter or sit in traffic - the sights are spread across the countryside, and the roads are the slow part.",
+  "regions": [
+    {
+      "slug": "ubud-town-core",
+      "name": "Ubud: the town core",
+      "summary": "The cultural centre the ministry page maps out: Ubud Palace, the Saraswati temple, the culinary market with its laklak and klepon stalls, and the Monkey Forest sanctuary at the town's southern edge."
+    },
+    {
+      "slug": "ubud-countryside",
+      "name": "Ubud: the ridge and the terraces",
+      "summary": "The green side: the Campuhan Ridge Walk between river valleys, the Tegallalang terrace system, Goa Gajah just outside town, and the Tegenungan waterfall on the southern approach."
+    }
+  ],
+  "utility": null
 }

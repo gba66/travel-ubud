@@ -12,9 +12,35 @@ import LatestGuidesStrip from '../../components/LatestGuidesStrip.astro';
 import DecisionChainNav from '../../components/DecisionChainNav.astro';
 import destination from '../../data/destination.json';
 import entities from '../../data/entities.json';
+import rawFacts from '../../data/facts.json';
+import volatileFacts from '../../data/volatile_facts.json';
+import FactTable from '../../components/FactTable.astro';
+import { publishableFacts } from '../../lib/facts';
+import type { RawFact } from '../../lib/facts';
 import { site, siteOrigin } from '../../config/site.config';
 import { touristDestinationJsonLd } from '../../lib/jsonld';
 import { getCollection } from 'astro:content';
+
+/**
+ * Fact wiring (closes the audit's P2-6 orphan-component gap): facts.json rows
+ * are rendered by FactTable AND mirrored into TouristDestination JSON-LD as
+ * additionalProperty — the double-write discipline applies to the fact layer.
+ * volatile_facts rows map into the same shape (value_display -> value,
+ * verified_at -> checked_on) so pages and the /data/verified-facts.json feed
+ * share ONE data path.
+ */
+const factRows: RawFact[] = [
+  ...publishableFacts(rawFacts as RawFact[]),
+  ...((volatileFacts.volatile_facts ?? []) as Record<string, unknown>[]).map((r) => ({
+    id: String(r.id),
+    label: String(r.label ?? r.id),
+    value: String(r.value_display),
+    status: 'verified',
+    source_url: (r.source_url as string) ?? null,
+    checked_on: (r.verified_at as string) ?? null,
+  })),
+];
+const factProperties = factRows.map((f) => ({ name: f.label, value: f.value }));
 
 interface Region {
   slug: string;
@@ -46,7 +72,13 @@ const publishedGuides = await getCollection('guides', ({ data }) => !data.draft)
   title={`${region.name} — ${destination.name || site.name}`}
   description={region.summary}
   path={path}
-  graph={[touristDestinationJsonLd({ origin: siteOrigin, path, name: region.name, description: region.summary })]}
+  graph={[touristDestinationJsonLd({
+    origin: siteOrigin,
+    path,
+    name: region.name,
+    description: region.summary,
+    additionalProperties: factProperties,
+  })]}
 >
   <Breadcrumbs
     crumbs={[
@@ -62,6 +94,7 @@ const publishedGuides = await getCollection('guides', ({ data }) => !data.draft)
         {regionEntities.map((e) => <EntityCard entity={e} />)}
       </div>
     )}
+    <FactTable facts={factRows} title="Verified facts" />
   </article>
   <LatestGuidesStrip guides={publishedGuides} count={site.internal_links.page_latest_count} />
   <InternalLinks currentPath={path} />
