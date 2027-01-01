@@ -1,0 +1,29 @@
+---
+/**
+ * Where-to-stay = two decision layers: compare ZONES first (stay_zones.json),
+ * then concrete properties (stay_offers.json, affiliate-gated).
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import StayZones from '../components/StayZones.astro';
+import StayOffers from '../components/StayOffers.astro';
+import InternalLinks from '../components/InternalLinks.astro';
+import DecisionChainNav from '../components/DecisionChainNav.astro';
+import destination from '../data/destination.json';
+import { site } from '../config/site.config';
+
+const SECTION_TITLE = 'Where to stay';
+const label = destination.name || site.name;
+---
+
+<BaseLayout title={`${SECTION_TITLE} in ${label}`} description={`${SECTION_TITLE} in ${label}.`} path="/where-to-stay/">
+  <Breadcrumbs crumbs={[{ name: SECTION_TITLE }]} />
+  <article class="prose">
+    <h1>{SECTION_TITLE} in {label}</h1>
+    <p>No zones or properties yet — the zone comparison appears here once stay_zones.json is filled, then property offers under it.</p>
+  </article>
+  <StayZones />
+  <StayOffers />
+  <InternalLinks currentPath="/where-to-stay/" />
+  <DecisionChainNav currentPath="/where-to-stay/" />
+</BaseLayout>

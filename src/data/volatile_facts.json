@@ -1,0 +1,4 @@
+{
+  "_note": "RESERVED CONTRACT — volatile atomic facts pulled from the unified D1 registry (NOT built yet; lands at city 3-5). Kept separate from facts.json: facts.json holds editorial narrative facts written by hand; volatile_facts.json is fully owned by sync (scripts/sync-d1.mjs overwrites it wholesale — that is safe because every entry here has exactly one source: the D1 registry). Until D1 exists this file stays EMPTY and check.mjs ignores it. Row shape mirrors the D1 volatile_facts table: { id, category: price|fee|schedule|hours, value_display, numeric_val?, currency?, source_url, verified_at, review_cycle_days, next_review_at }.",
+  "volatile_facts": []
+}

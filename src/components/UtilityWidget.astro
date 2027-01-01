@@ -1,0 +1,76 @@
+---
+/**
+ * Destination Utility widget (timetables / season windows / live status).
+ * Timeliness is part of the contract: every widget carries as_of_date, an
+ * optional season window and a methodology note — visitors must always see
+ * WHEN the data was verified (prevents the "2027 title, 2026 price" trap).
+ * Powered entirely by destination.json `utility`; null hides the widget.
+ */
+interface UtilityRow {
+  label: string;
+  value: string;
+  source_url?: string | null;
+  checked_on?: string | null;
+}
+
+interface Utility {
+  type: string;
+  title: string;
+  /** Date the whole table was last verified (ISO). Required when utility is present. */
+  as_of_date?: string | null;
+  /** Optional active season window, e.g. "Apr–Oct" or "2027-04-01 → 2027-10-31". */
+  season_window?: string | null;
+  /** How the rows were verified (one or two sentences). */
+  methodology_note?: string | null;
+  rows: UtilityRow[];
+}
+
+interface Props {
+  utility: Utility | null;
+}
+
+import { site } from '../config/site.config';
+
+const { utility } = Astro.props;
+
+// Stale badge: > 365 days since as_of_date (checked against build time).
+const asOf = utility?.as_of_date ? new Date(utility.as_of_date) : null;
+const stale =
+  asOf !== null &&
+  !Number.isNaN(asOf.valueOf()) &&
+  (Date.now() - asOf.valueOf()) / 86_400_000 > 365;
+---
+
+{utility && utility.rows?.length > 0 && (
+  <section class="utility-widget" data-utility-type={utility.type} aria-label={utility.title}>
+    <h2>{utility.title}</h2>
+    {utility.season_window && <p class="utility-widget__season">Season: {utility.season_window}</p>}
+    <table>
+      <tbody>
+        {utility.rows.map((r) => (
+          <tr>
+            <th scope="row">{r.label}</th>
+            <td>
+              {r.value}
+              {r.source_url && r.checked_on && (
+                <small>
+                  {' '}Source: <cite><a href={r.source_url} rel="nofollow noopener">{new URL(r.source_url).hostname}</a></cite>, checked <time datetime={r.checked_on}>{r.checked_on}</time>
+                </small>
+              )}
+            </td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+    {utility.as_of_date && (
+      <p class="utility-widget__timeliness" aria-live="polite">
+        Verified as of <time datetime={utility.as_of_date}>{utility.as_of_date}</time>.
+        {stale && <strong class="utility-widget__stale"> This table is over a year old — re-verify before relying on it.</strong>}
+        {utility.methodology_note && <span class="utility-widget__method"> {utility.methodology_note}</span>}
+      </p>
+    )}
+    <p class="utility-widget__attribution">
+      Data compiled and verified by {site.name}{utility.as_of_date && <> as of <time datetime={utility.as_of_date}>{utility.as_of_date}</time></>}.
+    </p>
+  </section>
+)}

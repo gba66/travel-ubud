@@ -1,0 +1,34 @@
+---
+/**
+ * At-a-Glance Strip: 3-4 hard-number capsules for the mobile first-screen
+ * decision (days needed / best window / transport / budget class).
+ * Powered by destination.at_a_glance; empty array renders nothing.
+ * Pure CSS horizontal scroll — no JS.
+ */
+interface Capsule {
+  label: string;
+  value: string;
+  /** Optional verification date for volatile entries. */
+  as_of?: string | null;
+}
+
+interface Props {
+  capsules: Capsule[];
+}
+
+const { capsules } = Astro.props;
+---
+
+{capsules.length > 0 && (
+  <section class="at-a-glance" aria-label="At a glance">
+    <ul class="at-a-glance__strip">
+      {capsules.map((c) => (
+        <li class="at-a-glance__capsule">
+          <span class="at-a-glance__label">{c.label}</span>
+          <span class="at-a-glance__value">{c.value}</span>
+          {c.as_of && <span class="at-a-glance__asof">as of {c.as_of}</span>}
+        </li>
+      ))}
+    </ul>
+  </section>
+)}

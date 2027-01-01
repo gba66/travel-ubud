@@ -1,0 +1,27 @@
+{
+  "name": "astro-travel-skeleton",
+  "version": "0.1.0",
+  "description": "Blank reusable Astro + Cloudflare travel-site skeleton. Presentation layer (themes/components) fully separated from data layer (src/data). Derive one repo per destination.",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "verify": "npm run build && node scripts/check.mjs",
+    "sync:d1": "node scripts/sync-d1.mjs",
+    "seed": "node scripts/seed-city.mjs"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.8",
+    "astro": "^7.5.5"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.4",
+    "typescript": "^5.8.3"
+  }
+}

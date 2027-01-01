@@ -1,0 +1,23 @@
+# dependencies
+node_modules/
+
+# build output
+dist/
+.astro/
+
+# environment & credentials (never commit local secrets or billing files)
+# local-only secrets / per-machine purity lists
+.env
+.env.*
+purity.local.json
+scripts/purity.local.json
+databricks*.txt
+*credentials*
+*billing*.csv
+*billing*.json
+wrangler.local.jsonc
+
+# logs & OS noise
+*.log
+.DS_Store
+Thumbs.db

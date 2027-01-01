@@ -1,0 +1,33 @@
+---
+/**
+ * Subscribe slot. Hidden entirely until site.config.features.subscribe=true.
+ * Turnstile gate renders only when a real site key is configured —
+ * placeholder keys never ship.
+ */
+import { site } from '../config/site.config';
+
+const enabled = site.features.subscribe === true;
+const gate = enabled && site.turnstile.enabled && site.turnstile.site_key.length > 0;
+---
+
+{enabled && (
+  <section class="subscribe-slot" aria-label="Newsletter">
+    <h2>Stay in the loop</h2>
+    <p>Occasional updates. No spam.</p>
+    {gate ? (
+      <form method="POST" action="#" class="subscribe-slot__form">
+        <!-- Turnstile container; site key injected per derived site -->
+        <div
+          class="cf-turnstile"
+          data-sitekey={site.turnstile.site_key}
+          data-theme="auto"
+        ></div>
+        <noscript>Enable JavaScript to subscribe.</noscript>
+      </form>
+    ) : (
+      <p class="subscribe-slot__placeholder">
+        Subscribe form is wired per derived site (backend not configured in the skeleton).
+      </p>
+    )}
+  </section>
+)}

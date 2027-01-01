@@ -1,0 +1,20 @@
+/* Theme pack A · editorial-mag — magazine-style destination guide.
+ * L1 raw tokens ONLY here; components never import this file directly. */
+
+/* Activated by data-theme on <html> (set from theme.config in BaseLayout). */
+html[data-theme='editorial-mag'] {
+  --c-bg: #fbf9f4;
+  --c-surface: #f1ede3;
+  --c-sunken: #e6e0d2;
+  --c-ink: #23201a;
+  --c-ink-muted: #6b6557;
+  --c-ink-inverse: #fbf9f4;
+  --c-accent: #9a3b26;
+  --c-accent-contrast: #fbf9f4;
+  --c-accent-soft: rgba(154, 59, 38, 0.12);
+  --c-border: #d9d1bf;
+  --c-focus: #b3700f;
+  --f-display: 'Iowan Old Style', Georgia, serif;
+  --f-body: 'Public Sans', system-ui, sans-serif;
+  --r-card: 4px;
+}

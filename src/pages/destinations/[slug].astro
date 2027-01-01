@@ -1,0 +1,69 @@
+---
+/**
+ * Sub-destination page: one route per entry in destination.json `regions`.
+ * Empty regions => no routes (blank skeleton behavior).
+ */
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import AnswerFirst from '../../components/AnswerFirst.astro';
+import EntityCard from '../../components/EntityCard.astro';
+import InternalLinks from '../../components/InternalLinks.astro';
+import LatestGuidesStrip from '../../components/LatestGuidesStrip.astro';
+import DecisionChainNav from '../../components/DecisionChainNav.astro';
+import destination from '../../data/destination.json';
+import entities from '../../data/entities.json';
+import { site, siteOrigin } from '../../config/site.config';
+import { touristDestinationJsonLd } from '../../lib/jsonld';
+import { getCollection } from 'astro:content';
+
+interface Region {
+  slug: string;
+  name: string;
+  summary: string;
+}
+
+export function getStaticPaths() {
+  const regions = ((destination.regions ?? []) as Region[]).filter((r) => r.slug);
+  return regions.map((region) => ({
+    params: { slug: region.slug },
+    props: { region },
+  }));
+}
+
+interface Props {
+  region: Region;
+}
+
+const { region } = Astro.props as Props;
+const regionEntities = entities.filter(
+  (e) => 'region' in e && (e as { region?: string }).region === region.slug,
+);
+const path = `/destinations/${region.slug}/`;
+const publishedGuides = await getCollection('guides', ({ data }) => !data.draft);
+---
+
+<BaseLayout
+  title={`${region.name} — ${destination.name || site.name}`}
+  description={region.summary}
+  path={path}
+  graph={[touristDestinationJsonLd({ origin: siteOrigin, path, name: region.name, description: region.summary })]}
+>
+  <Breadcrumbs
+    crumbs={[
+      { name: destination.name || site.name, path: '/' },
+      { name: region.name },
+    ]}
+  />
+  <article class="prose">
+    <h1>{region.name}</h1>
+    <AnswerFirst text={region.summary} />
+    {regionEntities.length > 0 && (
+      <div class="related-entities__grid">
+        {regionEntities.map((e) => <EntityCard entity={e} />)}
+      </div>
+    )}
+  </article>
+  <LatestGuidesStrip guides={publishedGuides} count={site.internal_links.page_latest_count} />
+  <InternalLinks currentPath={path} />
+  <DecisionChainNav currentPath={path} />
+</BaseLayout>

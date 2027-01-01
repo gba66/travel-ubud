@@ -1,0 +1,43 @@
+---
+/**
+ * DecisionChainNav: the fixed decision-loop internal links — the highest-SEO-value
+ * links on the site because they mirror how travellers actually decide
+ * (overview -> getting here -> things to do -> where to stay -> when to visit -> guides).
+ * The current page is rendered as the active step (not a self-link).
+ * Gated by site.config.internal_links.enforce_decision_chain.
+ */
+import { site } from '../config/site.config';
+
+interface Props {
+  /** Current page path, e.g. '/things-to-do/'. */
+  currentPath: string;
+}
+
+const { currentPath } = Astro.props;
+const steps = [
+  { href: '/', label: 'Overview' },
+  { href: '/getting-here/', label: 'Getting here' },
+  { href: '/things-to-do/', label: 'Things to do' },
+  { href: '/where-to-stay/', label: 'Where to stay' },
+  { href: '/when-to-visit/', label: 'When to visit' },
+  { href: '/guides/', label: 'Guides' },
+];
+const enabled = site.internal_links.enforce_decision_chain;
+---
+
+{enabled && (
+  <nav class="decision-chain" aria-label="Trip planning chain">
+    <h2 class="sr-only">Plan the rest of your trip</h2>
+    <ol class="decision-chain__steps">
+      {steps.map((s) => (
+        <li class:list={['decision-chain__step', { 'decision-chain__step--current': s.href === currentPath }]}>
+          {s.href === currentPath ? (
+            <span aria-current="step">{s.label}</span>
+          ) : (
+            <a href={s.href}>{s.label}</a>
+          )}
+        </li>
+      ))}
+    </ol>
+  </nav>
+)}

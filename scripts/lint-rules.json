@@ -1,0 +1,91 @@
+{
+  "_note": "AI-verbosity radar, consumed by scripts/check.mjs (gate 18). Scans the VISIBLE text of built pages only: scripts/styles/JSON-LD stripped, HTML entities DECODED (so apostrophe-bearing rules actually match), and alt/title/aria-label/data-* attribute values folded in. To extend a list, append words here — never touch the script. internal_jargon is FAIL-level, case-INSENSITIVE and word-bounded; the sanctioned fact-status badges rendered by FactTable (badge--probable/conflicting/verified) are stripped before matching, so their lowercase UI text never trips the radar. case_sensitive_words keep case sensitivity because their lowercase forms are ordinary English (current, F1 the grand prix...). The two warn groups are case-insensitive phrase matches. DELETING WORDS IS A GATE BYPASS: check.mjs holds a baseline snapshot of internal_jargon.words and fails the build if any baseline word goes missing.",
+  "internal_jargon": {
+    "level": "fail",
+    "case_sensitive": false,
+    "case_sensitive_words": [
+      "CURRENT",
+      "TODO",
+      "TBD",
+      "F1",
+      "F2",
+      "F3",
+      "F4",
+      "F5",
+      "F6"
+    ],
+    "words": [
+      "SPO",
+      "SSoT",
+      "Unexamined",
+      "Probable",
+      "Conflicting",
+      "CURRENT",
+      "F1",
+      "F2",
+      "F3",
+      "F4",
+      "F5",
+      "F6",
+      "payload",
+      "fallback",
+      "schema",
+      "source_url",
+      "verified_at",
+      "review_cycle_days",
+      "TODO",
+      "TBD",
+      "[insert",
+      "lorem ipsum"
+    ]
+  },
+  "ai_cliches": {
+    "level": "warn",
+    "case_sensitive": false,
+    "report_single_hits": true,
+    "highlight_at": 2,
+    "words": [
+      "hidden gem",
+      "must-visit",
+      "must-see",
+      "nestled",
+      "tucked away",
+      "tapestry",
+      "boasts",
+      "rich history",
+      "vibrant culture",
+      "something for everyone",
+      "unforgettable experience",
+      "whether you're a",
+      "delve into",
+      "breathtaking views",
+      "in conclusion",
+      "steeped in",
+      "a testament to",
+      "offers a",
+      "is known for",
+      "is home to"
+    ]
+  },
+  "defensive_hedging": {
+    "level": "warn",
+    "case_sensitive": false,
+    "report_single_hits": false,
+    "highlight_at": 2,
+    "words": [
+      "subject to change",
+      "verify independently",
+      "according to available sources",
+      "as of our research",
+      "for reference only",
+      "always check official",
+      "information may vary",
+      "may change without notice",
+      "please note that"
+    ]
+  },
+  "_excluded_from_jargon": {
+    "thick": "normal English word (thick walls, thick soup) — internal shorthand only; handled in prose review, not by automated scan",
+    "Unexamined/Probable/Conflicting": "handled by the badge-exempt mechanism: the lowercase badge states rendered by FactTable are stripped before matching (legal visible UI under the fact-status discipline), while any occurrence OUTSIDE a badge now fails regardless of casing (unexamined data is additionally blocked at the schema gate)"
+  }
+}

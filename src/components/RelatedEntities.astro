@@ -1,0 +1,26 @@
+---
+/**
+ * Entity grid. Optional `featuredOnly` filter powers the home-page
+ * "featured experiences" slot (entities.json `featured: true`).
+ */
+import EntityCard from './EntityCard.astro';
+import type { EntityLike } from './EntityCard.astro';
+
+interface Props {
+  entities: (EntityLike & { featured?: boolean })[];
+  title?: string;
+  featuredOnly?: boolean;
+}
+
+const { entities, title = 'Related', featuredOnly = false } = Astro.props;
+const list = featuredOnly ? entities.filter((e) => e.featured === true) : entities;
+---
+
+{list.length > 0 && (
+  <section class="related-entities" aria-label={title}>
+    <h2>{title}</h2>
+    <div class="related-entities__grid">
+      {list.map((e) => <EntityCard entity={e} />)}
+    </div>
+  </section>
+)}

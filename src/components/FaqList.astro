@@ -1,0 +1,26 @@
+---
+/**
+ * FAQ list. FAQPage JSON-LD is emitted by the page (via lib/jsonld) from the
+ * same data file — visible HTML and structured data share one source.
+ */
+interface Props {
+  faqs: { question: string; answer: string }[];
+  title?: string;
+}
+
+const { faqs, title = 'Frequently asked questions' } = Astro.props;
+---
+
+{faqs.length > 0 && (
+  <section class="faq-list" aria-label={title}>
+    <h2>{title}</h2>
+    <dl>
+      {faqs.map((f) => (
+        <div class="faq-list__item">
+          <dt><h3>{f.question}</h3></dt>
+          <dd><p>{f.answer}</p></dd>
+        </div>
+      ))}
+    </dl>
+  </section>
+)}

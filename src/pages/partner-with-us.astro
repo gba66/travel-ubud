@@ -1,0 +1,70 @@
+---
+/**
+ * Partner-with-us: the B2B door for local businesses (transfers, guides,
+ * dive shops, homestays, dining). The live directory renders ONLY from
+ * businesses.json; tier discipline (organic / featured / sponsored) is
+ * enforced with explicit paid-placement disclosure.
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import BusinessCard from '../components/BusinessCard.astro';
+import businessesData from '../data/businesses.json';
+import destination from '../data/destination.json';
+import { site } from '../config/site.config';
+import type { BusinessLike } from '../components/BusinessCard.astro';
+
+const businesses = (businessesData.businesses as BusinessLike[]) ?? [];
+const label = destination.name || site.name;
+const byTier = {
+  featured: businesses.filter((b) => b.tier === 'featured'),
+  sponsored: businesses.filter((b) => b.tier === 'sponsored'),
+  organic: businesses.filter((b) => b.tier === 'organic'),
+};
+---
+
+<BaseLayout title={`Partner with ${label}`} description={`List your local business on ${site.name}.`} path="/partner-with-us/">
+  <Breadcrumbs crumbs={[{ name: 'Partner with us' }]} />
+  <article class="prose">
+    <h1>Partner with {label}</h1>
+    <p>
+      {site.name} lists local businesses that serve travellers: transfers, guides,
+      dive and activity operators, homestays and dining. Editorial listings are free
+      and chosen on merit; paid placements are always labelled.
+    </p>
+    <h2>How listings work</h2>
+    <ul>
+      <li><strong>Organic</strong> — included because it belongs in the guide. Never paid, never swappable.</li>
+      <li><strong>Featured</strong> — paid placement, labelled &ldquo;Paid featured listing&rdquo;.</li>
+      <li><strong>Sponsored</strong> — paid partnership, labelled &ldquo;Sponsored placement&rdquo;.</li>
+    </ul>
+    <h2>Get listed</h2>
+    <p>
+      Write to us with your business name, category, service area and official site.
+      We verify every claim before publication.
+    </p>
+  </article>
+  {byTier.featured.length > 0 && (
+    <section aria-label="Featured partners">
+      <h2>Featured partners</h2>
+      <div class="related-entities__grid">
+        {byTier.featured.map((b) => <BusinessCard business={b} />)}
+      </div>
+    </section>
+  )}
+  {byTier.sponsored.length > 0 && (
+    <section aria-label="Sponsored partners">
+      <h2>Sponsored partners</h2>
+      <div class="related-entities__grid">
+        {byTier.sponsored.map((b) => <BusinessCard business={b} />)}
+      </div>
+    </section>
+  )}
+  {byTier.organic.length > 0 && (
+    <section aria-label="Local directory">
+      <h2>Local directory</h2>
+      <div class="related-entities__grid">
+        {byTier.organic.map((b) => <BusinessCard business={b} />)}
+      </div>
+    </section>
+  )}
+</BaseLayout>

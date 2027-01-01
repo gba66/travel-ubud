@@ -1,0 +1,63 @@
+---
+/**
+ * Stay decision layer 2: concrete properties, grouped under zones.
+ * Renders nothing when src/data/stay_offers.json `offers` is empty.
+ * An offer's affiliate button renders ONLY when its provider is configured (F5).
+ */
+import offersData from '../data/stay_offers.json';
+import { site } from '../config/site.config';
+import affiliates from '../data/affiliates.json';
+import AffiliateSlot from './AffiliateSlot.astro';
+
+interface Offer {
+  id: string;
+  zone_id: string;
+  name: string;
+  summary: string;
+  url?: string | null;
+  status: string;
+  source_url?: string | null;
+  checked_on?: string | null;
+  review_cycle_days?: number | null;
+  images?: unknown[];
+  affiliate?: { platform: string; offer_id: string; why_this_pick?: string } | null;
+}
+
+const offers = (offersData.offers as Offer[]) ?? [];
+const providers = affiliates.providers as { platform: string }[];
+const visible = offers.filter(
+  (o) =>
+    !o.affiliate ||
+    (site.affiliate_platforms.includes(o.affiliate.platform) &&
+      providers.some((p) => p.platform === o.affiliate!.platform) &&
+      Boolean(o.affiliate!.why_this_pick)),
+);
+---
+
+{visible.length > 0 && (
+  <section class="stay-offers" aria-label="Places to stay">
+    <h2>Places to stay</h2>
+    <div class="related-entities__grid">
+      {visible.map((o) => (
+        <article class="card stay-offer">
+          <h3>{o.name}</h3>
+          <p>{o.summary}</p>
+          {o.url && <p><a href={o.url} rel="nofollow noopener">Official site</a></p>}
+          {o.source_url && o.checked_on && (
+            <small class="stay-offer__source">
+              Source: <cite><a href={o.source_url} rel="nofollow noopener">{new URL(o.source_url).hostname}</a></cite>, checked <time datetime={o.checked_on}>{o.checked_on}</time>
+            </small>
+          )}
+          {o.affiliate && (
+            <AffiliateSlot
+              platform={o.affiliate.platform}
+              offerId={o.affiliate.offer_id}
+              label={`Check ${o.name} availability`}
+              whyThisPick={o.affiliate.why_this_pick ?? null}
+            />
+          )}
+        </article>
+      ))}
+    </div>
+  </section>
+)}

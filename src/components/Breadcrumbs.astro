@@ -1,0 +1,37 @@
+---
+import { site, siteOrigin } from '../config/site.config';
+import { breadcrumbJsonLd, jsonldSerialize } from '../lib/jsonld';
+
+export interface Crumb {
+  name: string;
+  /** Path with slashes, or '' for the home page. */
+  path?: string;
+}
+
+interface Props {
+  crumbs: Crumb[];
+}
+
+const { crumbs } = Astro.props;
+// Always prefix with Home; trailing crumb is the current page (no link).
+const all: Crumb[] = [{ name: 'Home', path: '/' }, ...crumbs];
+const ld = breadcrumbJsonLd(
+  siteOrigin,
+  all.map((c) => ({ name: c.name, path: c.path ?? '/' })),
+);
+---
+
+<nav aria-label="Breadcrumb" class="breadcrumbs">
+  <script type="application/ld+json" set:html={jsonldSerialize(ld)} />
+  <ol class="breadcrumbs__list">
+    {all.map((c, i) => (
+      <li class="breadcrumbs__item">
+        {i < all.length - 1 && c.path ? (
+          <a href={c.path}>{c.name}</a>
+        ) : (
+          <span aria-current={i === all.length - 1 ? 'page' : undefined}>{c.name}</span>
+        )}
+      </li>
+    ))}
+  </ol>
+</nav>

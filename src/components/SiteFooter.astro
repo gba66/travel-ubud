@@ -1,0 +1,57 @@
+---
+/**
+ * Site footer with the brand-positioning block on top: the site-level
+ * semantic anchor (statement + hard trust anchors). Driven entirely by
+ * site.config.brand — statement text, SPO triples (rendered as natural
+ * language with site.name as subject) and trust links. Trust-link hrefs
+ * are gated by check.mjs: every href must resolve to a built route or
+ * /llms.txt (no dead anchors, ever).
+ */
+import { site } from '../config/site.config';
+
+const year = new Date().getFullYear();
+const navItems = [
+  { href: '/things-to-do/', label: 'Things to do' },
+  { href: '/where-to-stay/', label: 'Where to stay' },
+  { href: '/getting-here/', label: 'Getting here' },
+  { href: '/when-to-visit/', label: 'When to visit' },
+  { href: '/guides/', label: 'Guides' },
+];
+const statement = site.brand.statement?.trim() ?? '';
+const links = site.brand.links ?? [];
+const triples = site.brand.triples ?? [];
+---
+
+<footer class="site-footer">
+  <div class="container site-footer__inner">
+    {statement && (
+      <section class="site-footer__positioning">
+        <p class="site-footer__statement">{statement}</p>
+        {triples.length > 0 && (
+          <p class="site-footer__triples">
+            {triples.map((t) => (
+              <span class="site-footer__triple">{site.name} {t.predicate} {t.object}.</span>
+            ))}
+          </p>
+        )}
+        {links.length > 0 && (
+          <ul class="site-footer__anchors">
+            {links.map((l) => (
+              <li><a href={l.href}>{l.label}</a></li>
+            ))}
+          </ul>
+        )}
+      </section>
+    )}
+    <p class="site-footer__brand">{site.name}</p>
+    {site.brand.tagline && <p class="site-footer__tagline">{site.brand.tagline}</p>}
+    <nav aria-label="Footer">
+      <ul class="site-footer__nav">
+        {navItems.map((item) => (
+          <li><a href={item.href}>{item.label}</a></li>
+        ))}
+      </ul>
+    </nav>
+    <p class="site-footer__legal">&copy; {year} {site.name}. All rights reserved.</p>
+  </div>
+</footer>

@@ -1,0 +1,12 @@
+---
+interface Props {
+  /** The declarative answer paragraph — goes BEFORE the first H2. */
+  text: string;
+}
+
+const { text } = Astro.props;
+---
+
+{text && (
+  <p class="answer-first">{text}</p>
+)}

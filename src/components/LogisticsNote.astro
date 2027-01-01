@@ -1,0 +1,38 @@
+---
+/**
+ * LogisticsNote: route feasibility slots — transfer time, last-service risk,
+ * weather fallback. Forces editors to answer "can these be chained into one
+ * day?" instead of stacking attractions. Empty array renders nothing.
+ */
+interface LogisticsEntry {
+  route: string;
+  transfer_time?: string | null;
+  last_service_risk?: string | null;
+  weather_fallback?: string | null;
+}
+
+interface Props {
+  entries: LogisticsEntry[];
+  title?: string;
+}
+
+const { entries, title = 'Making the route work' } = Astro.props;
+---
+
+{entries.length > 0 && (
+  <section class="logistics-note" aria-label={title}>
+    <h2>{title}</h2>
+    <ul>
+      {entries.map((e) => (
+        <li>
+          <strong>{e.route}</strong>
+          <ul class="logistics-note__facts">
+            {e.transfer_time && <li>Transfer: {e.transfer_time}</li>}
+            {e.last_service_risk && <li>Last-service risk: {e.last_service_risk}</li>}
+            {e.weather_fallback && <li>If weather turns: {e.weather_fallback}</li>}
+          </ul>
+        </li>
+      ))}
+    </ul>
+  </section>
+)}

@@ -1,0 +1,39 @@
+---
+/**
+ * RelatedByEntity: entity/pillar-based internal links — stronger semantic
+ * relevance than recency. Guides sharing the current guide's `entity` or
+ * `pillar` rank first; fills up to `count` with other guides. Excludes self.
+ */
+import { site } from '../config/site.config';
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  guides: CollectionEntry<'guides'>[];
+  currentSlug: string;
+  entity?: string | null;
+  pillar?: string | null;
+  count?: number;
+}
+
+const { guides, currentSlug, entity, pillar, count = site.internal_links.related_by_entity_count } = Astro.props;
+
+const scored = guides
+  .filter((g) => g.id !== currentSlug)
+  .map((g) => ({
+    g,
+    score: (entity && g.data.entity === entity ? 2 : 0) + (pillar && g.data.pillar === pillar ? 1 : 0),
+  }))
+  .sort((a, b) => b.score - a.score || b.g.data.pubDate.valueOf() - a.g.data.pubDate.valueOf())
+  .slice(0, count);
+---
+
+{scored.length > 0 && (
+  <section class="related-by-entity" aria-label="Related by topic">
+    <h2>Related reading</h2>
+    <ul class="guide-list">
+      {scored.map(({ g }) => (
+        <li><a href={`/guides/${g.id}/`}>{g.data.title}</a><p>{g.data.description}</p></li>
+      ))}
+    </ul>
+  </section>
+)}

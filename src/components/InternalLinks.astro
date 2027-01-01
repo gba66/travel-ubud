@@ -1,0 +1,40 @@
+---
+/**
+ * Internal-links slot. Reads src/data/internal_links.json; entries whose
+ * `source` matches the current page path (or that have no `source`, meaning
+ * home-page only) render as a link list. Targets are validated at build time.
+ */
+import linksData from '../data/internal_links.json';
+
+interface LinkEntry {
+  anchor: string;
+  target: string;
+  source?: string;
+}
+
+interface Props {
+  /** Current page path, e.g. `/destinations/foo/`. */
+  currentPath: string;
+  title?: string;
+}
+
+const { currentPath, title = 'More to explore' } = Astro.props;
+const all = (linksData.links as LinkEntry[]) ?? [];
+// An entry with `source` renders only on that page; without `source` it is home-page-only.
+// A target equal to the current page is dropped (no self-links, ever — double-guarded
+// by check.mjs gate 15).
+const entries = all.filter(
+  (l) => l.target !== currentPath && (l.source ? l.source === currentPath : currentPath === '/'),
+);
+---
+
+{entries.length > 0 && (
+  <nav class="internal-links" aria-label={title}>
+    <h2>{title}</h2>
+    <ul>
+      {entries.map((l) => (
+        <li><a href={l.target}>{l.anchor}</a></li>
+      ))}
+    </ul>
+  </nav>
+)}

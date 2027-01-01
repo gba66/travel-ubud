@@ -1,0 +1,4 @@
+{
+  "_note": "Affiliate provider registry. RULE (F5): a slot renders ONLY when its provider exists here AND the platform is enabled in site.config.affiliate_platforms. Never fake a merchant name. Empty providers => nothing renders, no dead links, no placeholder merchants. Provider shape: { platform, label, url_template, intent_group?, placement? } — intent_group (first-time / sunrise / family / adventure / ...) powers purpose-based grouping; placement hints where the offer may surface (things-to-do / where-to-stay / guide / utility). Keep providers [] in the blank skeleton.",
+  "providers": []
+}

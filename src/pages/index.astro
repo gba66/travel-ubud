@@ -1,0 +1,148 @@
+---
+/**
+ * Home page = entrance hall + commerce routing. Section order is
+ * archetype-driven (lib/sections.ts) with optional theme override; empty
+ * data renders nothing per slot. No section is ever faked.
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import AnswerFirst from '../components/AnswerFirst.astro';
+import AtAGlanceStrip from '../components/AtAGlanceStrip.astro';
+import UtilityWidget from '../components/UtilityWidget.astro';
+import SubscribeSlot from '../components/SubscribeSlot.astro';
+import InternalLinks from '../components/InternalLinks.astro';
+import StayZones from '../components/StayZones.astro';
+import RelatedEntities from '../components/RelatedEntities.astro';
+import LatestGuidesStrip from '../components/LatestGuidesStrip.astro';
+import EntityQuickFacts from '../components/EntityQuickFacts.astro';
+import { site, siteOrigin } from '../config/site.config';
+import { theme } from '../config/theme.config';
+import { homeSections } from '../lib/sections';
+import { websiteJsonLd, organizationJsonLd, touristDestinationJsonLd } from '../lib/jsonld';
+import type { QuickFact } from '../components/EntityQuickFacts.astro';
+import destination from '../data/destination.json';
+import entities from '../data/entities.json';
+import { getCollection } from 'astro:content';
+
+const sections = homeSections(theme.overrides.sectionOrder, site.archetype);
+
+const collections = [
+  { href: '/things-to-do/', label: 'Things to do' },
+  { href: '/where-to-stay/', label: 'Where to stay' },
+  { href: '/getting-here/', label: 'Getting here' },
+  { href: '/when-to-visit/', label: 'When to visit' },
+];
+
+const utility = destination.utility as {
+  type: string;
+  title: string;
+  rows: { label: string; value: string }[];
+} | null;
+
+const latestGuides = await getCollection('guides', ({ data }) => !data.draft);
+
+const hero = theme.overrides.hero;
+const isEditorial = hero === 'editorial';
+const isCompact = hero === 'compact';
+const isIndex = hero === 'index';
+
+// Entity disambiguation: quick_facts double-written as the visible second-screen
+// <dl> AND as TouristDestination JSON-LD (additionalProperty / geo / containedInPlace).
+const quickFacts = ((destination.quick_facts ?? []) as QuickFact[]).filter((f) => f.value && f.value.trim());
+const coordFact = quickFacts.find((f) => f.key === 'coordinates');
+const regionFact = quickFacts.find((f) => f.key === 'region');
+const additionalProps = quickFacts
+  .filter((f) => f.key !== 'coordinates' && f.key !== 'region')
+  .map((f) => ({ name: f.key, value: f.value }));
+
+const graph = [
+  websiteJsonLd(siteOrigin, site.name),
+  organizationJsonLd(siteOrigin, site.name, site.brand.tagline, {
+    statement: site.brand.statement,
+    sameAs: site.brand.same_as,
+  }),
+  touristDestinationJsonLd({
+    origin: siteOrigin,
+    path: '/',
+    name: destination.name || site.name,
+    description: destination.summary || site.brand.tagline || `${site.name} travel guide`,
+    ...(destination.country ? { country: destination.country } : {}),
+    ...(coordFact && typeof coordFact.lat === 'number' && typeof coordFact.lng === 'number'
+      ? { lat: coordFact.lat, lng: coordFact.lng }
+      : {}),
+    ...(additionalProps.length > 0 ? { additionalProperties: additionalProps } : {}),
+    ...(regionFact ? { containedInPlaceName: regionFact.value } : {}),
+  }),
+];
+
+// hero_image follows the IMAGE CONTRACT ({src,width,height,focal_point,...});
+// it doubles as the og:image (hero/OG same-source rule).
+const heroImage = destination.hero_image;
+const focal = heroImage?.focal_point ?? '50% 50%';
+---
+
+<BaseLayout
+  title={destination.name ? `${destination.name} travel guide` : site.name}
+  description={destination.summary || site.brand.tagline || `${site.name} — travel guide`}
+  path="/"
+  image={heroImage?.src ?? null}
+  graph={graph}
+>
+  <section class:list={['hero', { 'hero--compact': isCompact, 'hero--index': isIndex, 'hero--editorial': isEditorial }]}>
+    {heroImage && (
+      <figure class="hero__figure">
+        <img
+          class="hero__image"
+          src={heroImage.src}
+          alt={heroImage.alt || destination.name}
+          width={heroImage.width}
+          height={heroImage.height}
+          style={`aspect-ratio: ${heroImage.width} / ${heroImage.height}; object-position: ${focal};`}
+        />
+        <figcaption class="hero__credit">{heroImage.credit} · {heroImage.license}</figcaption>
+      </figure>
+    )}
+    <div class="hero__text">
+      <p class="hero__kicker">{destination.country}</p>
+      <h1>{destination.name || site.name}</h1>
+      {destination.summary && <p class="hero__summary">{destination.summary}</p>}
+    </div>
+  </section>
+
+  {sections.map((section) => {
+    if (section === 'answer') return <AnswerFirst text={destination.answer_first} />;
+    if (section === 'glance') return <AtAGlanceStrip capsules={(destination.at_a_glance as { label: string; value: string; as_of?: string }[]) ?? []} />;
+    if (section === 'quick-facts') return <EntityQuickFacts facts={quickFacts} />;
+    if (section === 'destination')
+      return (
+        <section class="home-destination" aria-label="Destination">
+          <h2>About {destination.name}</h2>
+          <div class="prose">
+            <ul class="home-destination__regions">
+              {(destination.regions as { slug: string; name: string; summary: string }[]).map((r) => (
+                <li><a href={`/destinations/${r.slug}/`}>{r.name}</a></li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      );
+    if (section === 'collections')
+      return (
+        <section class="home-collections" aria-label="Plan your trip">
+          <h2>Plan your trip</h2>
+          <div class="home-collections__grid">
+            {collections.map((c) => (
+              <a class="card" href={c.href}>{c.label}</a>
+            ))}
+          </div>
+        </section>
+      );
+    if (section === 'stay') return <StayZones />;
+    if (section === 'featured') return <RelatedEntities entities={entities} title="Featured experiences" featuredOnly />;
+    if (section === 'utility') return <UtilityWidget utility={utility} />;
+    if (section === 'latest') return <LatestGuidesStrip guides={latestGuides} title="Latest guides" />;
+    if (section === 'subscribe') return <SubscribeSlot />;
+    return null;
+  })}
+
+  <InternalLinks currentPath="/" />
+</BaseLayout>

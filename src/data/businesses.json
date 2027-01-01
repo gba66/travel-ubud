@@ -1,0 +1,4 @@
+{
+  "_note": "Optional local business directory (B2B ecosystem layer: transfers, guides, dive shops, homestays, dining). tiers — organic: editorial listing, never paid; featured: paid placement, MUST disclose; sponsored: paid partnership, MUST disclose. Empty `businesses` renders nothing anywhere.",
+  "businesses": []
+}

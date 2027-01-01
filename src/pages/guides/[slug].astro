@@ -1,0 +1,107 @@
+---
+/**
+ * Guide article page. Renders answer-first paragraph BEFORE the body, then
+ * the markdown. Article JSON-LD shares the same data (double-write discipline).
+ * Editorial accountability, jump bar, logistics and entity-based internal
+ * links are all data-gated: empty fields render nothing.
+ */
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import AnswerFirst from '../../components/AnswerFirst.astro';
+import NextRead from '../../components/NextRead.astro';
+import FaqList from '../../components/FaqList.astro';
+import EditorialMeta from '../../components/EditorialMeta.astro';
+import SectionJumpBar from '../../components/SectionJumpBar.astro';
+import LogisticsNote from '../../components/LogisticsNote.astro';
+import RelatedByEntity from '../../components/RelatedByEntity.astro';
+import DecisionChainNav from '../../components/DecisionChainNav.astro';
+import destination from '../../data/destination.json';
+import faq from '../../data/faq.json';
+import { site, siteOrigin } from '../../config/site.config';
+import { articleJsonLd, faqJsonLd } from '../../lib/jsonld';
+import { getCollection, render } from 'astro:content';
+import type { CollectionEntry } from 'astro:content';
+
+export async function getStaticPaths() {
+  const guides = await getCollection('guides', ({ data }) => !data.draft);
+  return guides.map((guide) => ({
+    params: { slug: guide.id },
+    props: { guide },
+  }));
+}
+
+interface Props {
+  guide: CollectionEntry<'guides'>;
+}
+
+const { guide } = Astro.props as Props;
+const { Content, headings } = await render(guide);
+const path = `/guides/${guide.id}/`;
+const label = destination.name || site.name;
+
+const related = (await getCollection('guides', ({ data, id }) => !data.draft && id !== guide.id))
+  .slice(0, 2)
+  .map((g) => ({ href: `/guides/${g.id}/`, title: g.data.title, description: g.data.description }));
+
+const faqs = faq.filter((f) => f.question && f.answer);
+const allGuides = await getCollection('guides', ({ data }) => !data.draft);
+const jumpSections = headings
+  .filter((h) => h.depth === 2 && h.slug)
+  .map((h) => ({ id: h.slug, label: h.text }));
+---
+
+<BaseLayout
+  title={guide.data.title}
+  description={guide.data.description}
+  path={path}
+  type="article"
+  publishedTime={guide.data.pubDate}
+  modifiedTime={guide.data.updated ?? guide.data.pubDate}
+  graph={[
+    articleJsonLd({
+      origin: siteOrigin,
+      path,
+      headline: guide.data.title,
+      description: guide.data.description,
+      datePublished: guide.data.pubDate,
+      dateModified: guide.data.updated ?? guide.data.pubDate,
+      authorName: guide.data.author ?? site.name,
+    }),
+    faqJsonLd(faqs),
+  ]}
+>
+  <Breadcrumbs
+    crumbs={[
+      { name: 'Guides', path: '/guides/' },
+      { name: guide.data.title },
+    ]}
+  />
+  <EditorialMeta
+    author={guide.data.author ?? null}
+    verifiedBy={guide.data.verified_by ?? null}
+    changelog={guide.data.changelog ?? []}
+    skipIf={guide.data.skip_if ?? null}
+  />
+  <article class="prose">
+    <p class="guide-meta">
+      {label} · Published <time datetime={guide.data.pubDate.toISOString().slice(0, 10)}>{guide.data.pubDate.toISOString().slice(0, 10)}</time>
+      {guide.data.updated && (
+        <> · Updated <time datetime={guide.data.updated.toISOString().slice(0, 10)}>{guide.data.updated.toISOString().slice(0, 10)}</time></>
+      )}
+    </p>
+    <h1>{guide.data.title}</h1>
+    <AnswerFirst text={guide.data.answer_first} />
+    <SectionJumpBar sections={jumpSections} />
+    <Content />
+  </article>
+  <LogisticsNote entries={guide.data.logistics ?? []} />
+  <FaqList faqs={faqs} />
+  <RelatedByEntity
+    guides={allGuides}
+    currentSlug={guide.id}
+    entity={guide.data.entity ?? null}
+    pillar={guide.data.pillar ?? null}
+  />
+  <NextRead items={related} />
+  <DecisionChainNav currentPath={path} />
+</BaseLayout>

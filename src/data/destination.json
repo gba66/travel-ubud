@@ -1,0 +1,24 @@
+{
+  "_note": "Destination overview. Fill per derived site; empty strings render placeholder blocks on the home page. `utility` powers the Destination Utility widget — leave null to hide. `hero_image` follows the IMAGE CONTRACT (see README): null renders a text hero; when present it is ALSO the og:image source (hero/OG same-source rule).",
+  "name": "",
+  "slug": "",
+  "country": "",
+  "summary": "",
+  "answer_first": "",
+  "hero_image": null,
+  "coordinates": null,
+  "at_a_glance": [],
+  "quick_facts": [],
+  "vibe": null,
+  "skip_if": "",
+  "regions": [],
+  "utility": null,
+  "_shape": {
+    "hero_image": "{ src, width, height, focal_point, alt, credit, license, origin } — focal_point is an object-position string like '50% 35%'",
+    "coordinates": "{ lat, lng } | null",
+    "at_a_glance": "[{ label, value, as_of? }] — 3-4 hard-number capsules for the mobile decision strip; empty array hides the slot",
+    "quick_facts": "[{ key, label, value, lat?, lng? }] — entity-disambiguation block (second screen). key ∈ area|coordinates|region|gateway|timezone|currency|language|best_window; entries with empty value are not rendered; coordinates entries may carry numeric lat/lng for schema.org geo. Double-written into the home TouristDestination JSON-LD (additionalProperty/geo/containedInPlace)",
+    "vibe": "{ crowd_level: low|moderate|high, heat_or_rain_risk: low|moderate|high, pace: slow|balanced|packed } | null",
+    "skip_if": "editorial honesty slot: who this destination is NOT for — string, optional, never auto-generated"
+  }
+}

@@ -1,0 +1,31 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import EntityCard from '../components/EntityCard.astro';
+import InternalLinks from '../components/InternalLinks.astro';
+import DecisionChainNav from '../components/DecisionChainNav.astro';
+import destination from '../data/destination.json';
+import entities from '../data/entities.json';
+import { site } from '../config/site.config';
+
+const SECTION_TITLE = 'Getting here';
+const CATEGORIES = ['transport'];
+const label = destination.name || site.name;
+const matches = entities.filter((e) => CATEGORIES.includes(e.category));
+---
+
+<BaseLayout title={`${SECTION_TITLE} — ${label}`} description={`${SECTION_TITLE} — ${label}.`} path="/getting-here/">
+  <Breadcrumbs crumbs={[{ name: SECTION_TITLE }]} />
+  <article class="prose">
+    <h1>{SECTION_TITLE} — {label}</h1>
+    {matches.length === 0 ? (
+      <p>No entries yet — entities tagged transport appear here.</p>
+    ) : (
+      <div class="related-entities__grid">
+        {matches.map((e) => <EntityCard entity={e} />)}
+      </div>
+    )}
+  </article>
+  <InternalLinks currentPath="/getting-here/" />
+  <DecisionChainNav currentPath="/getting-here/" />
+</BaseLayout>

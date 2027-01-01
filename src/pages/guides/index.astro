@@ -1,0 +1,35 @@
+---
+/**
+ * Guides index. Empty collection renders a quiet empty state — expected for a
+ * blank skeleton; check.mjs does not require this page to list anything.
+ */
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import destination from '../../data/destination.json';
+import { site } from '../../config/site.config';
+import { getCollection } from 'astro:content';
+
+const guides = (await getCollection('guides', ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
+);
+const label = destination.name || site.name;
+---
+
+<BaseLayout title={`Guides — ${label}`} description={`Travel guides for ${label}.`} path="/guides/">
+  <Breadcrumbs crumbs={[{ name: 'Guides' }]} />
+  <article class="prose">
+    <h1>Guides</h1>
+    {guides.length === 0 ? (
+      <p>No guides published yet.</p>
+    ) : (
+      <ul class="guide-list">
+        {guides.map((g) => (
+          <li>
+            <a href={`/guides/${g.id}/`}>{g.data.title}</a>
+            <p>{g.data.description}</p>
+          </li>
+        ))}
+      </ul>
+    )}
+  </article>
+</BaseLayout>

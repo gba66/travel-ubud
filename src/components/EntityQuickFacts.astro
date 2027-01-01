@@ -1,0 +1,40 @@
+---
+/**
+ * EntityQuickFacts: entity-disambiguation block for the second screen.
+ * Answers "WHICH place is this about?" for crawlers and LLMs in one glance
+ * (area / coordinates / administrative region / gateway airport / timezone /
+ * currency / language / best window). Rendered as a semantic <dl> — the same
+ * quick_facts array is double-written into the home TouristDestination JSON-LD
+ * (additionalProperty / geo / containedInPlace) by the page that mounts this.
+ * Entries with an empty value render nothing (on-demand discipline).
+ */
+export interface QuickFact {
+  key: 'area' | 'coordinates' | 'region' | 'gateway' | 'timezone' | 'currency' | 'language' | 'best_window';
+  label: string;
+  value: string;
+  /** Numeric coordinates for schema.org geo (coordinates entries only). */
+  lat?: number | null;
+  lng?: number | null;
+}
+
+interface Props {
+  facts: QuickFact[];
+}
+
+const { facts } = Astro.props;
+const visible = facts.filter((f) => f.value && f.value.trim());
+---
+
+{visible.length > 0 && (
+  <section class="quick-facts" aria-label="Destination quick facts">
+    <h2>Quick facts</h2>
+    <dl class="quick-facts__list">
+      {visible.map((f) => (
+        <div class="quick-facts__item">
+          <dt>{f.label}</dt>
+          <dd>{f.value}</dd>
+        </div>
+      ))}
+    </dl>
+  </section>
+)}

@@ -1,0 +1,38 @@
+---
+/**
+ * F5 rule + why_this_pick gate: a slot renders ONLY when
+ *   1. this platform is enabled in site.config.affiliate_platforms, AND
+ *   2. a provider with a url_template exists in src/data/affiliates.json, AND
+ *   3. whyThisPick is non-empty (no reason, no recommendation).
+ * Otherwise render NOTHING — no dead links, no placeholder merchants.
+ */
+import { site } from '../config/site.config';
+import affiliates from '../data/affiliates.json';
+
+interface Props {
+  platform: string;
+  offerId?: string;
+  label: string;
+  /** WHY this pick: who it suits + its limitation. Empty => slot hidden. */
+  whyThisPick?: string | null;
+}
+
+const { platform, offerId, label, whyThisPick } = Astro.props;
+
+const enabled = site.affiliate_platforms.includes(platform);
+const provider = (affiliates.providers as { platform: string; label: string; url_template: string }[]).find(
+  (p) => p.platform === platform && p.url_template,
+);
+const href =
+  enabled && provider && offerId && whyThisPick ? provider.url_template.replace('{offer_id}', offerId) : null;
+---
+
+{href && (
+  <div class="affiliate-slot">
+    <p class="affiliate-slot__cta">
+      <a class="btn" href={href} rel="sponsored noopener">{label}</a>
+      <small>Sponsored link · Provider: {provider?.label ?? platform}</small>
+    </p>
+    <p class="affiliate-slot__why">{whyThisPick}</p>
+  </div>
+)}

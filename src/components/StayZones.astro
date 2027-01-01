@@ -1,0 +1,50 @@
+---
+/**
+ * Stay decision layer 1: zone comparison table (distance, transport, tradeoffs).
+ * Renders nothing when src/data/stay_zones.json `zones` is empty.
+ * Every zone carries a fact status + source (same discipline as FactTable).
+ */
+import zonesData from '../data/stay_zones.json';
+import { theme } from '../config/theme.config';
+
+interface Zone {
+  id: string;
+  name: string;
+  summary: string;
+  distance_to_center?: string | null;
+  transport?: string | null;
+  best_for?: string | null;
+  tradeoffs?: string | null;
+  status: string;
+  source_url?: string | null;
+  checked_on?: string | null;
+}
+
+const zones = (zonesData.zones as Zone[]) ?? [];
+const variant = theme.overrides.cardStyle === 'b' ? 'stay-zones--b' : 'stay-zones--a';
+---
+
+{zones.length > 0 && (
+  <section class:list={['stay-zones', variant]} aria-label="Where to stay: zone comparison">
+    <h2>Choose a zone first</h2>
+    <div class="stay-zones__grid">
+      {zones.map((z) => (
+        <article class="card stay-zone">
+          <h3>{z.name}</h3>
+          <p class="stay-zone__summary">{z.summary}</p>
+          <dl class="stay-zone__facts">
+            {z.distance_to_center && <div><dt>Distance</dt><dd>{z.distance_to_center}</dd></div>}
+            {z.transport && <div><dt>Transport</dt><dd>{z.transport}</dd></div>}
+            {z.best_for && <div><dt>Best for</dt><dd>{z.best_for}</dd></div>}
+            {z.tradeoffs && <div><dt>Trade-offs</dt><dd>{z.tradeoffs}</dd></div>}
+          </dl>
+          {z.source_url && z.checked_on && (
+            <small class="stay-zone__source">
+              Source: <a href={z.source_url} rel="nofollow noopener">{new URL(z.source_url).hostname}</a>, checked {z.checked_on}
+            </small>
+          )}
+        </article>
+      ))}
+    </div>
+  </section>
+)}

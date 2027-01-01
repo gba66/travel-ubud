@@ -1,0 +1,13 @@
+// Cloudflare Workers Static Assets — static-only deployment.
+// Derived sites: rename `name` to the site key, keep assets.directory = ./dist.
+// Alternative: Cloudflare Pages also works (public/_headers & public/_redirects
+// are honored by both platforms).
+{
+  "name": "astro-travel-skeleton",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page",
+    "html_handling": "auto-trailing-slash"
+  }
+}

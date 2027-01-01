@@ -1,0 +1,4 @@
+{
+  "_note": "Stay decision layer 1: compare zones BEFORE individual properties (distance, transport, tradeoffs). Empty `zones` hides the whole layer — no fake comparisons. Every zone carries a fact status + source (images, if any, follow the IMAGE CONTRACT).",
+  "zones": []
+}

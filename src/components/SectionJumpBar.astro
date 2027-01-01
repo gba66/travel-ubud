@@ -1,0 +1,23 @@
+---
+/**
+ * Sticky section jump bar — pure CSS/semantic anchors, zero JS.
+ * Anchors come from the page's own headings; fewer than 2 sections = hidden.
+ * Pages must set `scroll-margin-top` on heading targets (done in tokens.css).
+ */
+interface Props {
+  sections: { id: string; label: string }[];
+}
+
+const { sections } = Astro.props;
+const visible = sections.filter((s) => s.id && s.label).slice(0, 8);
+---
+
+{visible.length >= 2 && (
+  <nav class="jump-bar" aria-label="Jump to section">
+    <ul class="jump-bar__list">
+      {visible.map((s) => (
+        <li><a href={`#${s.id}`}>{s.label}</a></li>
+      ))}
+    </ul>
+  </nav>
+)}

@@ -1,0 +1,4 @@
+{
+  "_note": "Internal links registry. `target` is validated at build time by scripts/check.mjs against the built route manifest — a link to a page that does not exist FAILS the build. Leave empty for a blank skeleton; empty array renders nothing.",
+  "links": []
+}

@@ -1,0 +1,42 @@
+---
+/**
+ * Editorial accountability block: author / verifier split + page changelog
+ * + the two-tier "skip_if" honesty slot. Everything optional; empty renders
+ * nothing. Changelog is the visible answer to silent content decay.
+ */
+interface ChangelogEntry {
+  date: Date;
+  note: string;
+}
+
+interface Props {
+  author?: string | null;
+  verifiedBy?: string | null;
+  changelog?: ChangelogEntry[];
+  skipIf?: string | null;
+}
+
+const { author, verifiedBy, changelog, skipIf } = Astro.props;
+const hasMeta = Boolean(author || verifiedBy);
+const fmt = (d: Date) => d.toISOString().slice(0, 10);
+---
+
+{(hasMeta || (changelog && changelog.length > 0) || skipIf) && (
+  <section class="editorial-meta" aria-label="Editorial notes">
+    {hasMeta && (
+      <p class="editorial-meta__credits">
+        {author && <>Compiled by <strong>{author}</strong></>}
+        {author && verifiedBy && ' · '}
+        {verifiedBy && <>Verified against first-party sources by <strong>{verifiedBy}</strong></>}
+      </p>
+    )}
+    {changelog && changelog.length > 0 && (
+      <ul class="editorial-meta__changelog">
+        {changelog.map((c) => (
+          <li><time datetime={fmt(c.date)}>{fmt(c.date)}</time> — {c.note}</li>
+        ))}
+      </ul>
+    )}
+    {skipIf && <p class="editorial-meta__skip">Not for you if: {skipIf}</p>}
+  </section>
+)}

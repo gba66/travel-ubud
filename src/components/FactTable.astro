@@ -1,0 +1,60 @@
+---
+import { publishableFacts, hasConflicting, type RawFact } from '../lib/facts';
+import { site } from '../config/site.config';
+
+interface Props {
+  facts: RawFact[];
+  title?: string;
+}
+
+const { facts, title = 'Key facts' } = Astro.props;
+const rows = publishableFacts(facts);
+const conflicting = hasConflicting(rows);
+---
+
+{rows.length > 0 && (
+  <section class="fact-table" aria-label={title}>
+    <h2>{title}</h2>
+    {conflicting && (
+      <p class="fact-table__conflict-note">
+        Some facts below have conflicting sources and are marked accordingly.
+      </p>
+    )}
+    <table>
+      <thead class="sr-only">
+        <tr><th scope="col">Fact</th><th scope="col">Value</th></tr>
+      </thead>
+      <tbody>
+        {rows.map((f) => (
+          <tr>
+            <th scope="row">{f.label}</th>
+            <td>
+              {f.value}
+              {'cost' in f && (f as { cost?: { amount: number; currency: string; as_of?: string } }).cost && (() => {
+                const c = (f as { cost: { amount: number; currency: string; as_of?: string } }).cost;
+                return (
+                  <span class="fact-table__cost"> — {c.amount.toLocaleString('en-US')} {c.currency}
+                    {c.as_of && ` (as of ${c.as_of})`}
+                  </span>
+                );
+              })()}
+              {f.status === 'probable' && <span class="badge badge--probable">probable</span>}
+              {f.status === 'conflicting' && <span class="badge badge--conflicting">conflicting</span>}
+              {f.status === 'verified' && <span class="badge badge--verified">verified</span>}
+              {f.note && <small class="fact-table__note"> {f.note}</small>}
+              {f.source_url && f.checked_on && (
+                <small class="fact-table__source">
+                  {' '}Source: <cite><a href={f.source_url} rel="nofollow noopener">{new URL(f.source_url).hostname}</a></cite>, checked <time datetime={f.checked_on}>{f.checked_on}</time>
+                </small>
+              )}
+              {'cost' in f && (f as { cost?: unknown }).cost && (
+                <small class="fact-table__disclaimer"> Reference price — confirm with the official site before paying.</small>
+              )}
+            </td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+    <p class="fact-table__attribution">Data compiled and verified by {site.name} from official sources; check dates shown per row.</p>
+  </section>
+)}

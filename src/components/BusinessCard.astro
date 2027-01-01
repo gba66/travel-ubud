@@ -1,0 +1,37 @@
+---
+/**
+ * Local business directory card (B2B ecosystem layer).
+ * tier discipline: organic = editorial, no badge; featured/sponsored = PAID,
+ * always rendered with an explicit disclosure. Paid listings never pose as
+ * editorial recommendations.
+ */
+export interface BusinessLike {
+  id: string;
+  name: string;
+  category: string;
+  summary: string;
+  url?: string | null;
+  tier: 'organic' | 'featured' | 'sponsored';
+  disclosure?: string | null;
+}
+
+interface Props {
+  business: BusinessLike;
+}
+
+const { business } = Astro.props;
+const paid = business.tier === 'featured' || business.tier === 'sponsored';
+const disclosure = business.disclosure ?? (business.tier === 'sponsored' ? 'Sponsored placement' : 'Paid featured listing');
+---
+
+<article class:list={['card', 'business-card', `business-card--${business.tier}`]}>
+  <h3 class="business-card__name">{business.name}</h3>
+  <p class="business-card__category">{business.category}</p>
+  <p class="business-card__summary">{business.summary}</p>
+  {business.url && (
+    <p class="business-card__link">
+      <a href={business.url} rel={business.tier === 'organic' ? 'nofollow noopener' : 'sponsored noopener'}>Contact / site</a>
+    </p>
+  )}
+  {paid && <small class="business-card__disclosure">{disclosure}</small>}
+</article>

@@ -1,0 +1,20 @@
+# Cloudflare headers (honored by Pages; Workers Static Assets reads the same file).
+# Security baseline + static asset caching. CSP reserves the Turnstile origin;
+# remove the frame-src entry if a derived site never enables Turnstile.
+
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: DENY
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+  Content-Security-Policy: default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; connect-src 'self'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+
+/_astro/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/favicon.svg
+  Cache-Control: public, max-age=604800
+
+# Data feed updates with every deploy — short cache only
+/data/verified-facts.json
+  Cache-Control: public, max-age=3600

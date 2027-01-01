@@ -1,0 +1,35 @@
+---
+/**
+ * LatestGuidesStrip: freshness supplement, NOT the main internal-link engine.
+ * Used on the home page (home_latest_count) and on guide-index/destination
+ * pages (page_latest_count). Always excludes the current page (no self-links).
+ * Targets are validated against built routes by check.mjs.
+ */
+import { site } from '../config/site.config';
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  guides: CollectionEntry<'guides'>[];
+  /** Path of the current page; its slug is excluded from the strip. */
+  currentSlug?: string;
+  count?: number;
+  title?: string;
+}
+
+const { guides, currentSlug, count = site.internal_links.home_latest_count, title = 'Latest guides' } = Astro.props;
+const items = guides
+  .filter((g) => g.id !== currentSlug)
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+  .slice(0, count);
+---
+
+{items.length > 0 && (
+  <section class="latest-guides" aria-label={title}>
+    <h2>{title}</h2>
+    <ul class="guide-list">
+      {items.map((g) => (
+        <li><a href={`/guides/${g.id}/`}>{g.data.title}</a><p>{g.data.description}</p></li>
+      ))}
+    </ul>
+  </section>
+)}

@@ -1,0 +1,22 @@
+/* Theme pack C · portal-index — index-portal for multi-entry destinations.
+ * L1 raw tokens ONLY here. */
+
+/* Activated by data-theme on <html> (set from theme.config in BaseLayout). */
+html[data-theme='portal-index'] {
+  --c-bg: #101418;
+  --c-surface: #1a2027;
+  --c-sunken: #14181d;
+  --c-ink: #e8ecf0;
+  --c-ink-muted: #9aa7b2;
+  --c-ink-inverse: #101418;
+  --c-accent: #e0a437;
+  --c-accent-contrast: #101418;
+  --c-accent-soft: rgba(224, 164, 55, 0.16);
+  --c-border: #2c343d;
+  --c-focus: #e0a437;
+  --f-display: system-ui, sans-serif;
+  --f-body: system-ui, sans-serif;
+  --r-card: 12px;
+}
+
+html[data-theme='portal-index'] { color-scheme: dark; }

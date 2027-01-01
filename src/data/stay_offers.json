@@ -1,0 +1,4 @@
+{
+  "_note": "Stay decision layer 2: concrete properties inside a zone. `affiliate` renders ONLY when its platform is configured in affiliates.json (F5) AND why_this_pick is non-empty (no reason, no recommendation). Prices/schedules are volatile: every offer REQUIRES checked_on + review_cycle_days; stale entries fail the build. `images[]` follows the IMAGE CONTRACT.",
+  "offers": []
+}

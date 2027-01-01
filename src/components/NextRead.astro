@@ -1,0 +1,25 @@
+---
+/**
+ * "Read next" article chain (guide pages). Accepts optional related guides;
+ * empty array renders nothing — no fake recommendations.
+ */
+interface Props {
+  items?: { href: string; title: string; description?: string }[];
+}
+
+const { items = [] } = Astro.props;
+---
+
+{items.length > 0 && (
+  <aside class="next-read" aria-label="Read next">
+    <h2>Read next</h2>
+    <ul>
+      {items.map((i) => (
+        <li>
+          <a href={i.href}>{i.title}</a>
+          {i.description && <p>{i.description}</p>}
+        </li>
+      ))}
+    </ul>
+  </aside>
+)}
