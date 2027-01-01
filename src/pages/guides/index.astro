@@ -17,7 +17,7 @@ const label = destination.name || site.name;
 
 <BaseLayout title={`Guides — ${label}`} description={`Travel guides for ${label}.`} path="/guides/">
   <Breadcrumbs crumbs={[{ name: 'Guides' }]} />
-  <article class="prose">
+  <article class="prose guide-index">
     <h1>Guides</h1>
     {guides.length === 0 ? (
       <p>No guides published yet.</p>

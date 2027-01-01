@@ -40,11 +40,6 @@ const utility = destination.utility as {
 
 const latestGuides = await getCollection('guides', ({ data }) => !data.draft);
 
-const hero = theme.overrides.hero;
-const isEditorial = hero === 'editorial';
-const isCompact = hero === 'compact';
-const isIndex = hero === 'index';
-
 // Entity disambiguation: quick_facts double-written as the visible second-screen
 // <dl> AND as TouristDestination JSON-LD (additionalProperty / geo / containedInPlace).
 const quickFacts = ((destination.quick_facts ?? []) as QuickFact[]).filter((f) => f.value && f.value.trim());
@@ -78,7 +73,7 @@ const graph = [
 // it doubles as the og:image (hero/OG same-source rule).
 const heroImage = destination.hero_image;
 const focal = heroImage?.focal_point ?? '50% 50%';
-const heroPlate = Boolean(heroImage);
+const glanceItems = ((destination.at_a_glance ?? []) as { label: string; value: string }[]).slice(0, 4);
 const regions = (destination.regions ?? []) as { slug: string; name: string; summary: string }[];
 const regionImages: Record<string, { src: string; alt: string; width: number; height: number; credit: string; license: string; focal_point: string }> = {};
 ---
@@ -90,26 +85,43 @@ const regionImages: Record<string, { src: string; alt: string; width: number; he
   image={heroImage?.src ?? null}
   graph={graph}
 >
-  <section class:list={['hero', { 'hero--plate': heroPlate, 'hero--compact': isCompact && !heroPlate, 'hero--index': isIndex && !heroPlate, 'hero--editorial': isEditorial && !heroPlate }]}>
+  <section class="jb-hero">
+    <div class="jb-hero__copy">
+      <p class="jb-eyebrow">{destination.country} · Bali field notes</p>
+      <h1>{destination.name || site.name}</h1>
+      {destination.summary && <p class="jb-hero__deck">{destination.summary}</p>}
+      <div class="jb-hero__actions">
+        <a class="jb-button jb-button--turmeric" href="/guides/">Read the guides</a>
+        <a class="jb-button jb-button--paper" href="/getting-here/">Getting there</a>
+      </div>
+      {glanceItems.length > 0 && (
+        <dl class="jb-stamps">
+          {glanceItems.map((item) => (
+            <div class="jb-stamp">
+              <dt>{item.label}</dt>
+              <dd>{item.value}</dd>
+            </div>
+          ))}
+        </dl>
+      )}
+    </div>
+
     {heroImage && (
-      <figure class="hero__figure">
-        <img
-          class="hero__image"
-          src={heroImage.src}
-          alt={heroImage.alt || destination.name}
-          width={heroImage.width}
-          height={heroImage.height}
-          fetchpriority="high"
-          style={`aspect-ratio: ${heroImage.width} / ${heroImage.height}; object-position: ${focal};`}
-        />
-        <figcaption class="hero__credit">{heroImage.credit} · {heroImage.license}</figcaption>
+      <figure class="jb-hero__media">
+        <div class="jb-hero__arch">
+          <img
+            src={heroImage.src}
+            alt={heroImage.alt || destination.name}
+            width={heroImage.width}
+            height={heroImage.height}
+            fetchpriority="high"
+            style={`object-position: ${focal};`}
+          />
+        </div>
+        <figcaption>{heroImage.credit} · {heroImage.license}</figcaption>
+        <span class="jb-hero__seal">Verified<br />2027</span>
       </figure>
     )}
-    <div class="hero__text">
-      <p class="hero__kicker">{destination.country}</p>
-      <h1>{destination.name || site.name}</h1>
-      {destination.summary && <p class="hero__summary">{destination.summary}</p>}
-    </div>
   </section>
 
   {sections.map((section) => {

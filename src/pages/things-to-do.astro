@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
-import EntityCard from '../components/EntityCard.astro';
+import EntityCard, { type EntityLike } from '../components/EntityCard.astro';
 import InternalLinks from '../components/InternalLinks.astro';
 import DecisionChainNav from '../components/DecisionChainNav.astro';
 import destination from '../data/destination.json';
@@ -11,7 +11,7 @@ import { site } from '../config/site.config';
 const SECTION_TITLE = 'Things to do';
 const CATEGORIES = ['attraction', 'tour'];
 const label = destination.name || site.name;
-const matches = entities.filter((e) => CATEGORIES.includes(e.category));
+const matches = (entities as EntityLike[]).filter((e) => CATEGORIES.includes(e.category));
 ---
 
 <BaseLayout title={`${SECTION_TITLE} in ${label}`} description={`${SECTION_TITLE} in ${label}.`} path="/things-to-do/">

@@ -76,21 +76,21 @@ const jumpSections = headings
       { name: guide.data.title },
     ]}
   />
-  <EditorialMeta
-    author={guide.data.author ?? null}
-    verifiedBy={guide.data.verified_by ?? null}
-    changelog={guide.data.changelog ?? []}
-    skipIf={guide.data.skip_if ?? null}
-  />
-  <article class="prose">
+  <article class="prose guide-article">
+    <h1>{guide.data.title}</h1>
     <p class="guide-meta">
       {label} · Published <time datetime={guide.data.pubDate.toISOString().slice(0, 10)}>{guide.data.pubDate.toISOString().slice(0, 10)}</time>
       {guide.data.updated && (
         <> · Updated <time datetime={guide.data.updated.toISOString().slice(0, 10)}>{guide.data.updated.toISOString().slice(0, 10)}</time></>
       )}
     </p>
-    <h1>{guide.data.title}</h1>
     <AnswerFirst text={guide.data.answer_first} />
+    <EditorialMeta
+      author={guide.data.author ?? null}
+      verifiedBy={guide.data.verified_by ?? null}
+      changelog={guide.data.changelog ?? []}
+      skipIf={guide.data.skip_if ?? null}
+    />
     <SectionJumpBar sections={jumpSections} />
     <Content />
   </article>

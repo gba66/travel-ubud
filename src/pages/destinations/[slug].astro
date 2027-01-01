@@ -6,7 +6,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import AnswerFirst from '../../components/AnswerFirst.astro';
-import EntityCard from '../../components/EntityCard.astro';
+import EntityCard, { type EntityLike } from '../../components/EntityCard.astro';
 import InternalLinks from '../../components/InternalLinks.astro';
 import LatestGuidesStrip from '../../components/LatestGuidesStrip.astro';
 import DecisionChainNav from '../../components/DecisionChainNav.astro';
@@ -61,8 +61,8 @@ interface Props {
 }
 
 const { region } = Astro.props as Props;
-const regionEntities = entities.filter(
-  (e) => 'region' in e && (e as { region?: string }).region === region.slug,
+const regionEntities = (entities as EntityLike[]).filter(
+  (e) => 'region' in e && (e as EntityLike & { region?: string }).region === region.slug,
 );
 const path = `/destinations/${region.slug}/`;
 const publishedGuides = await getCollection('guides', ({ data }) => !data.draft);

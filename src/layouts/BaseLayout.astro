@@ -4,18 +4,20 @@
  * Content never lives here — it comes from src/data + src/content/guides.
  */
 import '../styles/fonts.css';
-import '../styles/fonts.css';
 import '../styles/tokens.css';
 import '../styles/site-visual.css';
 // Theme packs: static imports so Vite bundles exactly one per site build.
 import '../themes/editorial-mag.css';
 import '../themes/practical-guide.css';
 import '../themes/portal-index.css';
+// Ubud-specific Let Journey editorial-journal skin.
+import '../styles/ubud-journey.css';
 
 import { site, siteOrigin, activeLocales } from '../config/site.config';
 import { theme } from '../config/theme.config';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
+import BackToTop from '../components/BackToTop.astro';
 import { pageMeta, type PageMeta } from '../lib/seo';
 import { graphJsonLd, jsonldSerialize } from '../lib/jsonld';
 
@@ -24,7 +26,7 @@ interface Props extends PageMeta {
   graph?: (object | null)[];
 }
 
-const { graph } = Astro.props;
+const { graph, path = '' } = Astro.props;
 const meta = pageMeta(Astro.props);
 const pageTheme = theme.theme;
 
@@ -81,9 +83,10 @@ const altHref = (code: string) => `${siteOrigin}${code === site.defaultLocale ? 
   <body data-theme={pageTheme}>
     <a class="skip-link" href="#main">Skip to content</a>
     <SiteHeader />
-    <main id="main" class="container">
+    <main id="main" class="container" data-path={path}>
       <slot />
     </main>
     <SiteFooter />
+    <BackToTop />
   </body>
 </html>

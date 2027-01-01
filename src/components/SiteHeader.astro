@@ -2,10 +2,10 @@
 import { site } from '../config/site.config';
 
 const navItems = [
-  { href: '/things-to-do/', label: 'Things to do' },
-  { href: '/where-to-stay/', label: 'Where to stay' },
-  { href: '/getting-here/', label: 'Getting here' },
-  { href: '/when-to-visit/', label: 'When to visit' },
+  { href: '/things-to-do/', label: 'Do' },
+  { href: '/where-to-stay/', label: 'Stay' },
+  { href: '/getting-here/', label: 'Arrive' },
+  { href: '/when-to-visit/', label: 'Timing' },
   { href: '/guides/', label: 'Guides' },
 ];
 
@@ -13,20 +13,70 @@ const path = Astro.url.pathname;
 const isCurrent = (href: string) => path === href || path.startsWith(href);
 ---
 
-<header class="site-header">
-  <div class="container site-header__inner">
-    <a class="site-header__brand" href="/">
-      <span class="site-header__seal" aria-hidden="true">{site.name.charAt(0).toUpperCase()}</span>
-      <span class="site-header__wordmark">{site.name}</span>
-    </a>
-    <nav aria-label="Primary">
-      <ul class="site-header__nav">
-        {navItems.map((item) => (
+<header class="jb-header" data-jb-header>
+  <div class="jb-header__bar">
+    <nav class="jb-primary jb-primary--left" aria-label="Primary">
+      <ul>
+        {navItems.slice(0, 3).map((item) => (
           <li>
             <a href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>{item.label}</a>
           </li>
         ))}
       </ul>
     </nav>
+
+    <a class="jb-wordmark" href="/" aria-label={`${site.name} home`}>
+      <svg class="jb-wordmark__mark" viewBox="0 0 36 24" fill="none" aria-hidden="true">
+        <path d="M2 18C8 7 14 5 21 8c4 1.7 7 1.2 13-3-2.2 7.2-7 12-14 12.8C13.2 18.5 8.2 20 2 18Z" fill="currentColor"/>
+        <path d="M22 7.5 29 2l-1.8 7.2L34 12l-8.2.7L22 19l-1.8-6.1L13 12l6.8-2.4L22 7.5Z" fill="#e79a2f"/>
+      </svg>
+      <span>Ubud Journal</span>
+    </a>
+
+    <div class="jb-header__right">
+      <nav class="jb-primary jb-primary--right" aria-label="More sections">
+        <ul>
+          {navItems.slice(3).map((item) => (
+            <li>
+              <a href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>{item.label}</a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+      <a class="jb-header__cta" href="/when-to-visit/">Plan the day</a>
+      <button class="jb-menu-button" type="button" aria-expanded="false" aria-controls="jb-mobile-nav" data-jb-menu>
+        <span>Menu</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="jb-mobile" id="jb-mobile-nav" data-jb-mobile>
+    {navItems.map((item) => (
+      <a href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>{item.label}</a>
+    ))}
+    <a class="jb-mobile__cta" href="/when-to-visit/">Plan the day</a>
   </div>
 </header>
+
+<script>
+  const button = document.querySelector<HTMLButtonElement>('[data-jb-menu]');
+  const header = document.querySelector<HTMLElement>('[data-jb-header]');
+  const mobile = document.querySelector<HTMLElement>('[data-jb-mobile]');
+
+  if (button && header && mobile) {
+    const setOpen = (open: boolean) => {
+      header.classList.toggle('is-open', open);
+      button.setAttribute('aria-expanded', String(open));
+      button.querySelector('span')!.textContent = open ? 'Close' : 'Menu';
+    };
+
+    button.addEventListener('click', () => {
+      setOpen(button.getAttribute('aria-expanded') !== 'true');
+    });
+
+    mobile.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => setOpen(false)));
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') setOpen(false);
+    });
+  }
+</script>
