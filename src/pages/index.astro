@@ -78,6 +78,9 @@ const graph = [
 // it doubles as the og:image (hero/OG same-source rule).
 const heroImage = destination.hero_image;
 const focal = heroImage?.focal_point ?? '50% 50%';
+const heroPlate = Boolean(heroImage);
+const regions = (destination.regions ?? []) as { slug: string; name: string; summary: string }[];
+const regionImages: Record<string, { src: string; alt: string; width: number; height: number; credit: string; license: string; focal_point: string }> = {};
 ---
 
 <BaseLayout
@@ -87,7 +90,7 @@ const focal = heroImage?.focal_point ?? '50% 50%';
   image={heroImage?.src ?? null}
   graph={graph}
 >
-  <section class:list={['hero', { 'hero--compact': isCompact, 'hero--index': isIndex, 'hero--editorial': isEditorial }]}>
+  <section class:list={['hero', { 'hero--plate': heroPlate, 'hero--compact': isCompact && !heroPlate, 'hero--index': isIndex && !heroPlate, 'hero--editorial': isEditorial && !heroPlate }]}>
     {heroImage && (
       <figure class="hero__figure">
         <img
@@ -96,6 +99,7 @@ const focal = heroImage?.focal_point ?? '50% 50%';
           alt={heroImage.alt || destination.name}
           width={heroImage.width}
           height={heroImage.height}
+          fetchpriority="high"
           style={`aspect-ratio: ${heroImage.width} / ${heroImage.height}; object-position: ${focal};`}
         />
         <figcaption class="hero__credit">{heroImage.credit} · {heroImage.license}</figcaption>
@@ -116,13 +120,35 @@ const focal = heroImage?.focal_point ?? '50% 50%';
       return (
         <section class="home-destination" aria-label="Destination">
           <h2>About {destination.name}</h2>
-          <div class="prose">
-            <ul class="home-destination__regions">
-              {(destination.regions as { slug: string; name: string; summary: string }[]).map((r) => (
-                <li><a href={`/destinations/${r.slug}/`}>{r.name}</a></li>
-              ))}
-            </ul>
-          </div>
+          <ul class="region-grid">
+            {regions.map((r) => {
+              const img = regionImages[r.slug];
+              return (
+                <li>
+                  <a class="region-card" href={`/destinations/${r.slug}/`}>
+                    {img && (
+                      <figure class="region-card__media">
+                        <img
+                          src={img.src}
+                          alt={img.alt}
+                          width={img.width}
+                          height={img.height}
+                          loading="lazy"
+                          decoding="async"
+                          style={`object-position: ${img.focal_point};`}
+                        />
+                        <figcaption>{img.credit} · {img.license}</figcaption>
+                      </figure>
+                    )}
+                    <div class="region-card__body">
+                      <h3 class="region-card__name">{r.name}</h3>
+                      <p class="region-card__summary">{r.summary}</p>
+                    </div>
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
         </section>
       );
     if (section === 'collections')

@@ -1,20 +1,58 @@
-/* Theme pack A · editorial-mag — magazine-style destination guide.
- * L1 raw tokens ONLY here; components never import this file directly. */
+/* Theme pack A · editorial-mag — UBUD EDITION (L1 raw values).
+ *
+ * Visual grammar adapted from the "Let_Journey_128" reference template in
+ * templates/_reference-scrape/gallery/index.html: palette, type pairing,
+ * proportion and card rhythm only. No source HTML, CSS, copy, brand words,
+ * logos or photography from the reference are carried over.
+ *
+ * Text/background pairs are chosen for WCAG AA (4.5:1 body, 3:1 large/UI);
+ * fact status colours always appear with a text label. */
 
-/* Activated by data-theme on <html> (set from theme.config in BaseLayout). */
 html[data-theme='editorial-mag'] {
-  --c-bg: #fbf9f4;
-  --c-surface: #f1ede3;
-  --c-sunken: #e6e0d2;
-  --c-ink: #23201a;
-  --c-ink-muted: #6b6557;
-  --c-ink-inverse: #fbf9f4;
-  --c-accent: #9a3b26;
-  --c-accent-contrast: #fbf9f4;
-  --c-accent-soft: rgba(154, 59, 38, 0.12);
-  --c-border: #d9d1bf;
-  --c-focus: #b3700f;
-  --f-display: 'Iowan Old Style', Georgia, serif;
-  --f-body: 'Public Sans', system-ui, sans-serif;
-  --r-card: 4px;
+  color-scheme: light;
+
+  --c-bg: #faf8f4;
+  --c-surface: #edf1f2;
+  --c-sunken: #bac7a7;
+  --c-dark: #160828;
+  --c-ink-on-dark: #ffffff;
+  --c-ink-on-dark-muted: #cfd3d8;
+
+  --c-ink: #1e2a18;
+  --c-ink-muted: #55604e;
+  --c-ink-inverse: #ffffff;
+
+  --c-accent: #3d511d;
+  --c-accent-deep: #160828;
+  --c-accent-contrast: #ffffff;
+  --c-accent-soft: rgba(61, 81, 29, 0.10);
+  --c-plum: #160828;
+  --c-plum-soft: rgba(61, 81, 29, 0.10);
+  --c-gold: #3d511d;
+  --c-gold-bright: #cfd3d8;
+  --c-gold-soft: rgba(61, 81, 29, 0.10);
+
+  --c-border: #d5d9cc;
+  --c-border-strong: #a7b394;
+  --c-focus: #3d511d;
+
+  --c-status-verified: #23513c;
+  --c-status-verified-bg: #e6efe9;
+  --c-status-probable: #6a5316;
+  --c-status-probable-bg: #f3ecdc;
+  --c-status-conflicting: #842b24;
+  --c-status-conflicting-bg: #f5e4e1;
+
+  --f-display: 'Libre Baskerville', Georgia, serif;
+  --f-body: 'Montserrat', Arial, sans-serif;
+
+  --r-card: 12px;
+  --r-frame: 15px;
+  --sh-card: none;
+  --sh-lift: 0 12px 30px -22px rgba(20, 20, 20, 0.28);
+  --sh-plate: none;
+}
+
+html[data-theme='editorial-mag'] body {
+  background-image: none;
 }

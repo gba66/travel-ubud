@@ -3,7 +3,10 @@
  * Base layout: head SEO block, theme CSS wiring, header/footer, JSON-LD graph.
  * Content never lives here — it comes from src/data + src/content/guides.
  */
+import '../styles/fonts.css';
+import '../styles/fonts.css';
 import '../styles/tokens.css';
+import '../styles/site-visual.css';
 // Theme packs: static imports so Vite bundles exactly one per site build.
 import '../themes/editorial-mag.css';
 import '../themes/practical-guide.css';
@@ -37,6 +40,8 @@ const altHref = (code: string) => `${siteOrigin}${code === site.defaultLocale ? 
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#faf8f4" />
+    <link rel="preload" href="/fonts/libre-baskerville-latin.woff2" as="font" type="font/woff2" crossorigin />
     <title>{meta.title} | {site.name}</title>
     <meta name="description" content={meta.description} />
     {site.launch.indexing === 'noindex' && <meta name="robots" content="noindex, nofollow" />}
@@ -82,10 +87,3 @@ const altHref = (code: string) => `${siteOrigin}${code === site.defaultLocale ? 
     <SiteFooter />
   </body>
 </html>
-
-<style define:vars={{ pageTheme }}>
-  /* Structural accents that vary per theme pack without forking markup. */
-  body[data-theme='portal-index'] .site-header { border-bottom: 1px solid var(--border); }
-  body[data-theme='editorial-mag'] h1 { letter-spacing: -0.01em; }
-  body[data-theme='practical-guide'] .answer-first { background: var(--surface-raised); padding: var(--space-3); border-radius: var(--radius-card); }
-</style>
