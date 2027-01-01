@@ -9,7 +9,7 @@ author: "Ubud Travel Guide desk"
 verified_by: "Ubud Travel Guide desk"
 changelog:
   - date: 2027-01-01
-    note: "All facts checked against indonesia.travel's Ubud destination page (Indonesian Ministry of Tourism and Creative Economy, Indonesian-language, translated faithfully). The old evidence pack's three sources had empty URLs and were discarded; F1 single-domain risk resolved by using the ministry page as the single anchor with no navigation-page padding. Ticket prices not claimed - no official fee page on the check date."
+    note: "All facts checked against indonesia.travel's Ubud destination page (Indonesian Ministry of Tourism and Creative Economy, Indonesian-language, translated faithfully). The old evidence pack's three sources had empty URLs and were discarded; single-domain repetition risk resolved by using the ministry page as the single anchor with no navigation-page padding. Ticket prices not claimed - no official fee page on the check date."
 skip_if: "Not for solitude seekers: Ubud's town core and headline sights draw some of Bali's heaviest traffic, and the ridge walk is popular even at dawn. Not for anyone who wants everything walkable - the terraces, Goa Gajah and Tegenungan all sit outside the core, and the roads move at scooter-and-traffic pace."
 ---
 
