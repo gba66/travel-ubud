@@ -1,4 +1,5 @@
 import { defineConfig } from 'astro/config';
+import tailwindcss from '@tailwindcss/vite';
 import sitemap from '@astrojs/sitemap';
 
 // The production domain is provided per derived site via SITE_URL.
@@ -10,4 +11,7 @@ export default defineConfig({
   output: 'static',
   trailingSlash: 'always',
   integrations: [sitemap()],
+  vite: {
+    plugins: [tailwindcss()],
+  },
 });

@@ -1,0 +1,16 @@
+/* Tailwind v4 entry point.
+ * Existing destination CSS stays in the legacy layer; Tailwind utilities remain last.
+ */
+@layer theme, base, legacy, components, utilities;
+
+@import 'tailwindcss/theme.css' layer(theme);
+@import 'tailwindcss/preflight.css' layer(base);
+@import 'tailwindcss/utilities.css' layer(utilities);
+
+@import './fonts.css' layer(legacy);
+@import './tokens.css' layer(legacy);
+@import './site-visual.css' layer(legacy);
+@import '../themes/editorial-mag.css' layer(legacy);
+@import '../themes/practical-guide.css' layer(legacy);
+@import '../themes/portal-index.css' layer(legacy);
+@import './ubud-journey.css' layer(legacy);

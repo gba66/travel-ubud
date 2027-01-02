@@ -3,15 +3,9 @@
  * Base layout: head SEO block, theme CSS wiring, header/footer, JSON-LD graph.
  * Content never lives here — it comes from src/data + src/content/guides.
  */
-import '../styles/fonts.css';
-import '../styles/tokens.css';
-import '../styles/site-visual.css';
+import '../styles/tailwind.css';
 // Theme packs: static imports so Vite bundles exactly one per site build.
-import '../themes/editorial-mag.css';
-import '../themes/practical-guide.css';
-import '../themes/portal-index.css';
 // Ubud-specific Let Journey editorial-journal skin.
-import '../styles/ubud-journey.css';
 
 import { site, siteOrigin, activeLocales } from '../config/site.config';
 import { theme } from '../config/theme.config';
