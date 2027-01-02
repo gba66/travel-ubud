@@ -5,10 +5,32 @@
     { "anchor": "Ubud: the ridge and the terraces", "target": "/destinations/ubud-countryside/", "source": "/" },
     { "anchor": "Where to stay: core, valley edge or the terrace villages", "target": "/where-to-stay/", "source": "/" },
     { "anchor": "Ridges, palaces and terraces: what the ministry page verified", "target": "/guides/ubud-culture-guide/", "source": "/" },
+
     { "anchor": "Back to the Ubud guide", "target": "/", "source": "/destinations/ubud-town-core/" },
-    { "anchor": "Back to the Ubud guide", "target": "/", "source": "/destinations/ubud-countryside/" },
+    { "anchor": "Explore the ridge and the terraces", "target": "/destinations/ubud-countryside/", "source": "/destinations/ubud-town-core/" },
     { "anchor": "Ubud stay zones compared", "target": "/where-to-stay/", "source": "/destinations/ubud-town-core/" },
     { "anchor": "The culture guide", "target": "/guides/ubud-culture-guide/", "source": "/destinations/ubud-town-core/" },
-    { "anchor": "Back to the Ubud guide", "target": "/", "source": "/where-to-stay/" }
+
+    { "anchor": "Back to the Ubud guide", "target": "/", "source": "/destinations/ubud-countryside/" },
+    { "anchor": "Explore the town core", "target": "/destinations/ubud-town-core/", "source": "/destinations/ubud-countryside/" },
+    { "anchor": "Stay in the core, valley edge or terrace villages", "target": "/where-to-stay/", "source": "/destinations/ubud-countryside/" },
+    { "anchor": "The culture guide", "target": "/guides/ubud-culture-guide/", "source": "/destinations/ubud-countryside/" },
+
+    { "anchor": "Back to the Ubud guide", "target": "/", "source": "/where-to-stay/" },
+    { "anchor": "What to do in Ubud", "target": "/things-to-do/", "source": "/where-to-stay/" },
+    { "anchor": "How to reach Ubud", "target": "/getting-here/", "source": "/where-to-stay/" },
+    { "anchor": "Read the culture guide", "target": "/guides/ubud-culture-guide/", "source": "/where-to-stay/" },
+
+    { "anchor": "Back to the Ubud guide", "target": "/", "source": "/things-to-do/" },
+    { "anchor": "Read the full culture guide", "target": "/guides/ubud-culture-guide/", "source": "/things-to-do/" },
+    { "anchor": "Choose a base area", "target": "/where-to-stay/", "source": "/things-to-do/" },
+
+    { "anchor": "Back to the Ubud guide", "target": "/", "source": "/getting-here/" },
+    { "anchor": "Choose a base area", "target": "/where-to-stay/", "source": "/getting-here/" },
+    { "anchor": "What to do once you arrive", "target": "/things-to-do/", "source": "/getting-here/" },
+
+    { "anchor": "Back to the Ubud guide", "target": "/", "source": "/when-to-visit/" },
+    { "anchor": "Things to do", "target": "/things-to-do/", "source": "/when-to-visit/" },
+    { "anchor": "Read the culture guide", "target": "/guides/ubud-culture-guide/", "source": "/when-to-visit/" }
   ]
 }

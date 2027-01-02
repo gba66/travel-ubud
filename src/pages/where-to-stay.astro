@@ -16,12 +16,21 @@ const SECTION_TITLE = 'Where to stay';
 const label = destination.name || site.name;
 ---
 
-<BaseLayout title={`${SECTION_TITLE} in ${label}`} description={`${SECTION_TITLE} in ${label}.`} path="/where-to-stay/">
+<BaseLayout
+  title={`${SECTION_TITLE} in ${label}`}
+  description={`Compare Ubud's town core, valley-edge stays and terrace villages by distance, transport, best fit and trade-offs.`}
+  path="/where-to-stay/"
+>
   <Breadcrumbs crumbs={[{ name: SECTION_TITLE }]} />
-  <article class="prose">
-    <h1>{SECTION_TITLE} in {label}</h1>
-    <p>No zones or properties yet — the zone comparison appears here once stay_zones.json is filled, then property offers under it.</p>
-  </article>
+  <header class="ub-page-intro">
+    <p class="ub-kicker">Stay · three base areas</p>
+    <h1>Where to stay in {label}</h1>
+    <p class="ub-page-intro__deck">
+      Choose by the kind of day you want, not by a property list. Base yourself in the town core to walk to
+      the palace and market, on the valley edge for the Campuhan ridge, or in the terrace villages for
+      ricefield mornings and a scooter or car ride into town.
+    </p>
+  </header>
   <StayZones />
   <StayOffers />
   <InternalLinks currentPath="/where-to-stay/" />

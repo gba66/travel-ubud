@@ -1,5 +1,5 @@
 ---
-title: "Ubud: ridges, palaces and terraces - what the ministry page verified (2027)"
+title: "Ubud: ridges, palaces and terraces"
 description: "The Indonesian tourism ministry's own Ubud page: the ubad name story, Campuhan Ridge Walk, Ubud Palace and Goa Gajah, Monkey Forest, Tegallalang terraces, and the market food list - checked and translated."
 answer_first: "Ubud is Bali's cultural heart about an hour by road from Ngurah Rai International Airport. The national tourism ministry's own page names the anchors: the Campuhan Ridge Walk for morning treks, Ubud Palace, Pura Taman Saraswati and Goa Gajah for Balinese culture, the Monkey Forest, and the Tegallalang terraces - all wrapped in a name legend that runs from ubad, the Balinese word for medicinal plants, to an 8th-century temple founding."
 pillar: "ubud culture guide"

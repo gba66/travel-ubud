@@ -1,4 +1,9 @@
 ---
+/**
+ * When to visit. No month-by-month season guide exists yet, so this page is
+ * honest about what is verified (crowd level, heat/rain risk, pace) instead
+ * of exposing the skeleton's pillar wiring message.
+ */
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import InternalLinks from '../components/InternalLinks.astro';
@@ -12,22 +17,90 @@ const label = destination.name || site.name;
 const guides = (await getCollection('guides', ({ data }) => !data.draft)).filter(
   (g) => g.data.pillar === 'when-to-visit',
 );
+const vibe = destination.vibe as {
+  crowd_level?: string;
+  heat_or_rain_risk?: string;
+  pace?: string;
+} | null;
+const timingRows = [
+  {
+    label: 'Crowd level',
+    value: vibe?.crowd_level,
+    text: 'The town core and headline sights draw heavy traffic, and the ridge walk is popular even at dawn.',
+  },
+  {
+    label: 'Heat & rain risk',
+    value: vibe?.heat_or_rain_risk,
+    text: 'Season-by-season rainfall has not yet been verified, so no month-by-month recommendation is published.',
+  },
+  {
+    label: 'Pace',
+    value: vibe?.pace,
+    text: 'Sights are spread across the core and countryside; the roads move at scooter-and-traffic pace.',
+  },
+].filter((row) => row.value);
 ---
 
-<BaseLayout title={`${SECTION_TITLE} ${label}`} description={`${SECTION_TITLE} ${label}.`} path="/when-to-visit/">
+<BaseLayout
+  title={`${SECTION_TITLE} ${label}`}
+  description={`What is verified about timing an Ubud visit: high crowd levels at headline sights, moderate heat and rain risk, and a slow pace across town and countryside.`}
+  path="/when-to-visit/"
+>
   <Breadcrumbs crumbs={[{ name: SECTION_TITLE }]} />
-  <article class="prose">
-    <h1>{SECTION_TITLE} {label}</h1>
-    {guides.length === 0 ? (
-      <p>Season guidance is published as guides tagged with the when-to-visit pillar.</p>
-    ) : (
-      <ul class="guide-list">
-        {guides.map((g) => (
-          <li><a href={`/guides/${g.id}/`}>{g.data.title}</a><p>{g.data.description}</p></li>
-        ))}
-      </ul>
+  <div class="ub-page">
+    <header class="ub-page-intro">
+      <p class="ub-kicker">Timing · crowds, rain and pace</p>
+      <h1>{SECTION_TITLE} {label}</h1>
+      <p class="ub-page-intro__deck">
+        There is no month-by-month season guide yet. The verified picture is simpler: Ubud's headline sights
+        draw heavy traffic, the ridge walk stays busy even at dawn, and heat or rain risk is moderate.
+      </p>
+    </header>
+
+    {timingRows.length > 0 && (
+      <section aria-labelledby="timing-picture">
+        <div class="ub-section-head">
+          <p class="ub-kicker">The planning picture</p>
+          <h2 id="timing-picture">What we can verify today</h2>
+        </div>
+        <dl class="timing-ledger">
+          {timingRows.map((row) => (
+            <div class="timing-row">
+              <dt>{row.label}</dt>
+              <dd class="timing-row__value">{row.value}</dd>
+              <dd class="timing-row__text">{row.text}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
     )}
-  </article>
+
+    {destination.skip_if && (
+      <aside class="ub-callout">
+        <p class="ub-kicker">Who Ubud is not for</p>
+        <p>{destination.skip_if}</p>
+      </aside>
+    )}
+
+    {guides.length > 0 && (
+      <section class="timing-guides" aria-labelledby="timing-guides-title">
+        <div class="ub-section-head">
+          <p class="ub-kicker">Published guidance</p>
+          <h2 id="timing-guides-title">Season notes</h2>
+        </div>
+        <ul class="guide-list">
+          {guides.map((g) => (
+            <li><a href={`/guides/${g.id}/`}>{g.data.title}</a><p>{g.data.description}</p></li>
+          ))}
+        </ul>
+      </section>
+    )}
+
+    <div class="ub-cta-row">
+      <a class="jb-button jb-button--turmeric" href="/things-to-do/">See what to do</a>
+      <a class="jb-button jb-button--paper" href="/guides/ubud-culture-guide/">Read the culture guide</a>
+    </div>
+  </div>
   <InternalLinks currentPath="/when-to-visit/" />
   <DecisionChainNav currentPath="/when-to-visit/" />
 </BaseLayout>

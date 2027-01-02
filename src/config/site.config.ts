@@ -119,24 +119,24 @@ export const site: SiteConfig = {
   // only after launch review, then rerun `npm run verify`.
   launch: { indexing: 'noindex' },
   brand: {
-    tagline: 'Bali\'s cultural heart, verified day by day',
+    tagline: 'Ubud\'s cultural heart, verified day by day',
     audience: '',
     positioning: '',
     feel: [],
     avoid: [],
     differentiation: '',
-    statement: 'An independent travel guide verifying ticket prices, schedules and neighborhood logistics from primary sources.',
+    statement: 'An independent travel guide verifying Ubud\'s sights, food, access and base areas against official sources, with check dates shown.',
     same_as: [],
     triples: [
-      { predicate: 'tracks', object: 'verified ticket prices, schedules and transport routes' },
-      { predicate: 'verifies', object: 'facts against official sources, with check dates shown' },
+      { predicate: 'catalogues', object: 'Ubud sights, food, access routes and stay areas from official sources' },
+      { predicate: 'shows', object: 'a source link and check date beside each verified fact' },
     ],
     links: [
       // Only /llms.txt exists in the blank skeleton. Add About / Editorial
       // Policy / Affiliate Disclosure / Partner With Us links HERE ONLY after
       // the page exists — footer anchors are route-gated by check.mjs, and
       // /partner-with-us/ additionally gated by the empty-directory rule.
-      { href: '/llms.txt', label: 'llms.txt — site index for AI crawlers' },
+      { href: '/llms.txt', label: 'Site index for AI crawlers (llms.txt)' },
     ],
   },
 };

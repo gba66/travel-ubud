@@ -2,10 +2,10 @@
 import { site } from '../config/site.config';
 
 const navItems = [
-  { href: '/things-to-do/', label: 'Do' },
-  { href: '/where-to-stay/', label: 'Stay' },
-  { href: '/getting-here/', label: 'Arrive' },
-  { href: '/when-to-visit/', label: 'Timing' },
+  { href: '/things-to-do/', label: 'Things to do' },
+  { href: '/where-to-stay/', label: 'Where to stay' },
+  { href: '/getting-here/', label: 'Getting here' },
+  { href: '/when-to-visit/', label: 'When to visit' },
   { href: '/guides/', label: 'Guides' },
 ];
 
@@ -43,7 +43,7 @@ const isCurrent = (href: string) => path === href || path.startsWith(href);
           ))}
         </ul>
       </nav>
-      <a class="jb-header__cta" href="/when-to-visit/">Plan the day</a>
+      <a class="jb-header__cta" href="/guides/ubud-culture-guide/">Start here</a>
       <button class="jb-menu-button" type="button" aria-expanded="false" aria-controls="jb-mobile-nav" data-jb-menu>
         <span>Menu</span>
       </button>
@@ -54,7 +54,7 @@ const isCurrent = (href: string) => path === href || path.startsWith(href);
     {navItems.map((item) => (
       <a href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>{item.label}</a>
     ))}
-    <a class="jb-mobile__cta" href="/when-to-visit/">Plan the day</a>
+    <a class="jb-mobile__cta" href="/guides/ubud-culture-guide/">Start with the field guide</a>
   </div>
 </header>
 

@@ -1,31 +1,101 @@
 ---
+/**
+ * Getting here. Replaces the skeleton's empty transport-entity state with the
+ * verified access fact and the transport notes already attached to each stay zone.
+ */
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
-import EntityCard, { type EntityLike } from '../components/EntityCard.astro';
 import InternalLinks from '../components/InternalLinks.astro';
 import DecisionChainNav from '../components/DecisionChainNav.astro';
 import destination from '../data/destination.json';
-import entities from '../data/entities.json';
+import stayZones from '../data/stay_zones.json';
+import rawFacts from '../data/facts.json';
+import type { RawFact } from '../lib/facts';
 import { site } from '../config/site.config';
 
 const SECTION_TITLE = 'Getting here';
-const CATEGORIES = ['transport'];
 const label = destination.name || site.name;
-const matches = (entities as EntityLike[]).filter((e) => CATEGORIES.includes(e.category));
+const accessFact = (rawFacts as RawFact[]).find((f) => f.id === 'access-airport');
+const zones = (stayZones.zones as {
+  id: string;
+  name: string;
+  transport?: string | null;
+}[]) ?? [];
 ---
 
-<BaseLayout title={`${SECTION_TITLE} — ${label}`} description={`${SECTION_TITLE} — ${label}.`} path="/getting-here/">
+<BaseLayout
+  title={`${SECTION_TITLE} — ${label}`}
+  description={`Getting to Ubud: fly into Ngurah Rai International Airport near Denpasar or arrive by sea at Benoa harbour, then about one hour by road to Ubud.`}
+  path="/getting-here/"
+>
   <Breadcrumbs crumbs={[{ name: SECTION_TITLE }]} />
-  <article class="prose">
-    <h1>{SECTION_TITLE} — {label}</h1>
-    {matches.length === 0 ? (
-      <p>No entries yet — entities tagged transport appear here.</p>
-    ) : (
-      <div class="related-entities__grid">
-        {matches.map((e) => <EntityCard entity={e} />)}
-      </div>
+  <div class="ub-page">
+    <header class="ub-page-intro">
+      <p class="ub-kicker">Access · airport and harbour</p>
+      <h1>Getting to {label}</h1>
+      <p class="ub-page-intro__deck">
+        Ubud sits in Bali's central uplands. Flights reach Ngurah Rai International Airport near Denpasar,
+        then the road leg to Ubud takes about an hour; sea routes land at Benoa harbour and join the same road.
+      </p>
+    </header>
+
+    <section class="route-grid" aria-label="Routes to Ubud">
+      <article class="route-card route-card--olive">
+        <p class="ub-kicker">By air</p>
+        <h2>Ngurah Rai International Airport</h2>
+        <p>
+          Flights reach Ngurah Rai International Airport near Denpasar from across Indonesia.
+          From the airport, Ubud is about one hour by road.
+        </p>
+      </article>
+      <article class="route-card">
+        <p class="ub-kicker">By sea</p>
+        <h2>Benoa harbour, Denpasar</h2>
+        <p>
+          Sea routes land at Benoa harbour in Denpasar. From the harbour, take the same hour-long road leg
+          north to Ubud.
+        </p>
+      </article>
+    </section>
+
+    <aside class="arrival-band">
+      <p class="ub-kicker">The shared road leg</p>
+      <p class="arrival-band__lead">
+        Both routes finish the same way: about <strong>one hour by road</strong> from Ngurah Rai International
+        Airport or Benoa harbour to Ubud.
+      </p>
+    </aside>
+
+    {zones.length > 0 && (
+      <section class="zone-access" aria-labelledby="getting-around">
+        <div class="ub-section-head">
+          <p class="ub-kicker">Once you are there</p>
+          <h2 id="getting-around">Getting around Ubud</h2>
+        </div>
+        <dl class="zone-access__list">
+          {zones.map((zone) => (
+            <div class="zone-access__row">
+              <dt>{zone.name}</dt>
+              <dd>{zone.transport}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
     )}
-  </article>
+
+    {accessFact?.source_url && accessFact.checked_on && (
+      <p class="ub-source-note">
+        Access notes checked against the Indonesian Ministry of Tourism and Creative Economy's Ubud page on{' '}
+        <time datetime={accessFact.checked_on}>{accessFact.checked_on}</time>. Stay-area transport comes from
+        the same source. Fares and timetables are not claimed.
+      </p>
+    )}
+
+    <div class="ub-cta-row">
+      <a class="jb-button jb-button--turmeric" href="/where-to-stay/">Choose a base area</a>
+      <a class="jb-button jb-button--paper" href="/things-to-do/">See what to do</a>
+    </div>
+  </div>
   <InternalLinks currentPath="/getting-here/" />
   <DecisionChainNav currentPath="/getting-here/" />
 </BaseLayout>

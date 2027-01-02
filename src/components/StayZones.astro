@@ -28,15 +28,16 @@ const variant = theme.overrides.cardStyle === 'b' ? 'stay-zones--b' : 'stay-zone
   <section class:list={['stay-zones', variant]} aria-label="Where to stay: zone comparison">
     <h2>Choose a zone first</h2>
     <div class="stay-zones__grid">
-      {zones.map((z) => (
+      {zones.map((z, index) => (
         <article class="card stay-zone">
+          <span class="stay-zone__index" aria-hidden="true">Zone {String(index + 1).padStart(2, '0')}</span>
           <h3>{z.name}</h3>
           <p class="stay-zone__summary">{z.summary}</p>
           <dl class="stay-zone__facts">
             {z.distance_to_center && <div><dt>Distance</dt><dd>{z.distance_to_center}</dd></div>}
             {z.transport && <div><dt>Transport</dt><dd>{z.transport}</dd></div>}
             {z.best_for && <div><dt>Best for</dt><dd>{z.best_for}</dd></div>}
-            {z.tradeoffs && <div><dt>Trade-offs</dt><dd>{z.tradeoffs}</dd></div>}
+            {z.tradeoffs && <div class="stay-zone__tradeoff"><dt>Trade-offs</dt><dd>{z.tradeoffs}</dd></div>}
           </dl>
           {z.source_url && z.checked_on && (
             <small class="stay-zone__source">

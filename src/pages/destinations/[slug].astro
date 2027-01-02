@@ -1,7 +1,8 @@
 ---
 /**
  * Sub-destination page: one route per entry in destination.json `regions`.
- * Empty regions => no routes (blank skeleton behavior).
+ * Each region shows a focused slice of the verified facts rather than the
+ * whole destination ledger repeated verbatim.
  */
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
@@ -21,14 +22,6 @@ import { site, siteOrigin } from '../../config/site.config';
 import { touristDestinationJsonLd } from '../../lib/jsonld';
 import { getCollection } from 'astro:content';
 
-/**
- * Fact wiring (closes the audit's P2-6 orphan-component gap): facts.json rows
- * are rendered by FactTable AND mirrored into TouristDestination JSON-LD as
- * additionalProperty — the double-write discipline applies to the fact layer.
- * volatile_facts rows map into the same shape (value_display -> value,
- * verified_at -> checked_on) so pages and the /data/verified-facts.json feed
- * share ONE data path.
- */
 const factRows: RawFact[] = [
   ...publishableFacts(rawFacts as RawFact[]),
   ...((volatileFacts.volatile_facts ?? []) as Record<string, unknown>[]).map((r) => ({
@@ -48,9 +41,15 @@ interface Region {
   summary: string;
 }
 
+const regions = ((destination.regions ?? []) as Region[]).filter((r) => r.slug);
+const regionFactIds: Record<string, string[]> = {
+  'ubud-town-core': ['name-origin-ubad', 'gunung-lebah-legend', 'culture-anchors', 'monkey-forest', 'food-signatures'],
+  'ubud-countryside': ['gunung-lebah-legend', 'campuhan-ridge-walk', 'tegallalang-terraces', 'tegenungan', 'access-airport'],
+};
+
 export function getStaticPaths() {
-  const regions = ((destination.regions ?? []) as Region[]).filter((r) => r.slug);
-  return regions.map((region) => ({
+  const list = ((destination.regions ?? []) as Region[]).filter((r) => r.slug);
+  return list.map((region) => ({
     params: { slug: region.slug },
     props: { region },
   }));
@@ -65,6 +64,9 @@ const regionEntities = (entities as EntityLike[]).filter(
   (e) => 'region' in e && (e as EntityLike & { region?: string }).region === region.slug,
 );
 const path = `/destinations/${region.slug}/`;
+const regionIndex = regions.findIndex((r) => r.slug === region.slug) + 1;
+const wantedFacts = regionFactIds[region.slug] ?? factRows.map((f) => f.id);
+const visibleFacts = factRows.filter((fact) => wantedFacts.includes(fact.id));
 const publishedGuides = await getCollection('guides', ({ data }) => !data.draft);
 ---
 
@@ -80,23 +82,26 @@ const publishedGuides = await getCollection('guides', ({ data }) => !data.draft)
     additionalProperties: factProperties,
   })]}
 >
-  <Breadcrumbs
-    crumbs={[
-      { name: destination.name || site.name, path: '/' },
-      { name: region.name },
-    ]}
-  />
-  <article class="prose">
-    <h1>{region.name}</h1>
-    <AnswerFirst text={region.summary} />
-    {regionEntities.length > 0 && (
-      <div class="related-entities__grid">
-        {regionEntities.map((e) => <EntityCard entity={e} />)}
-      </div>
-    )}
-    <FactTable facts={factRows} title="Verified facts" />
-  </article>
-  <LatestGuidesStrip guides={publishedGuides} count={site.internal_links.page_latest_count} />
-  <InternalLinks currentPath={path} />
-  <DecisionChainNav currentPath={path} />
+  <div class="dest-page">
+    <Breadcrumbs
+      crumbs={[
+        { name: destination.name || site.name, path: '/' },
+        { name: region.name },
+      ]}
+    />
+    <article class="prose dest-article">
+      <p class="ub-kicker">Field region {String(regionIndex).padStart(2, '0')} / {String(regions.length).padStart(2, '0')} · {destination.name}</p>
+      <h1>{region.name}</h1>
+      <AnswerFirst text={region.summary} />
+      {regionEntities.length > 0 && (
+        <div class="related-entities__grid">
+          {regionEntities.map((e) => <EntityCard entity={e} />)}
+        </div>
+      )}
+      <FactTable facts={visibleFacts} title="Verified facts" />
+    </article>
+    <LatestGuidesStrip guides={publishedGuides} count={site.internal_links.page_latest_count} />
+    <InternalLinks currentPath={path} />
+    <DecisionChainNav currentPath={path} />
+  </div>
 </BaseLayout>

@@ -1,31 +1,86 @@
 ---
+/**
+ * Things to do. The wireframe entity grid is empty for Ubud, so this page
+ * publishes the ministry-named sights and food from verified facts.json
+ * instead of showing an internal empty-state message.
+ */
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
-import EntityCard, { type EntityLike } from '../components/EntityCard.astro';
 import InternalLinks from '../components/InternalLinks.astro';
 import DecisionChainNav from '../components/DecisionChainNav.astro';
 import destination from '../data/destination.json';
-import entities from '../data/entities.json';
+import rawFacts from '../data/facts.json';
+import type { RawFact } from '../lib/facts';
 import { site } from '../config/site.config';
 
 const SECTION_TITLE = 'Things to do';
-const CATEGORIES = ['attraction', 'tour'];
 const label = destination.name || site.name;
-const matches = (entities as EntityLike[]).filter((e) => CATEGORIES.includes(e.category));
+const facts = rawFacts as RawFact[];
+const picks = [
+  { factId: 'campuhan-ridge-walk', title: 'Campuhan Ridge Walk', label: 'Morning walk' },
+  { factId: 'culture-anchors', title: 'Ubud Palace, Saraswati and Goa Gajah', label: 'Culture circuit' },
+  { factId: 'monkey-forest', title: 'Monkey Forest sanctuary', label: 'Sanctuary' },
+  { factId: 'tegallalang-terraces', title: 'Tegallalang terraces', label: 'Ricefield landscape' },
+  { factId: 'food-signatures', title: 'Market food and signature dishes', label: 'What to eat' },
+  { factId: 'tegenungan', title: 'Tegenungan Waterfall', label: 'Southern circuit' },
+]
+  .map((pick) => {
+    const fact = facts.find((f) => f.id === pick.factId);
+    return fact ? { ...pick, value: fact.value } : null;
+  })
+  .filter((pick): pick is NonNullable<typeof pick> => pick !== null);
+const sourceFact = picks.length > 0 ? facts.find((f) => f.id === picks[0].factId) : undefined;
 ---
 
-<BaseLayout title={`${SECTION_TITLE} in ${label}`} description={`${SECTION_TITLE} in ${label}.`} path="/things-to-do/">
+<BaseLayout
+  title={`${SECTION_TITLE} in ${label}`}
+  description={`Ubud sights and food named on Indonesia's national tourism ministry page: the Campuhan Ridge Walk, Ubud Palace, Saraswati, Goa Gajah, Monkey Forest, Tegallalang and Tegenungan.`}
+  path="/things-to-do/"
+>
   <Breadcrumbs crumbs={[{ name: SECTION_TITLE }]} />
-  <article class="prose">
-    <h1>{SECTION_TITLE} in {label}</h1>
-    {matches.length === 0 ? (
-      <p>No entries yet — entities tagged attraction or tour appear here.</p>
-    ) : (
-      <div class="related-entities__grid">
-        {matches.map((e) => <EntityCard entity={e} />)}
+  <div class="ub-page">
+    <header class="ub-page-intro">
+      <p class="ub-kicker">Sights · what the ministry page names</p>
+      <h1>{SECTION_TITLE} in {label}</h1>
+      <p class="ub-page-intro__deck">
+        Start with the six anchors the Indonesian tourism ministry's Ubud page makes specific: a ridge walk
+        between river valleys, the palace and temple circuit, the Monkey Forest, Tegallalang's terraces, a
+        waterfall on the southern circuit, and a market food list that names the dishes.
+      </p>
+    </header>
+
+    <section class="ub-sights" aria-labelledby="verified-anchors">
+      <div class="ub-section-head">
+        <p class="ub-kicker">From the official destination page</p>
+        <h2 id="verified-anchors">Six verified anchors</h2>
       </div>
-    )}
-  </article>
+      <div class="sight-grid">
+        {picks.map((pick, index) => (
+          <article class="sight-card">
+            <div class="sight-card__top">
+              <span class="sight-card__index" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+              <p class="sight-card__label">{pick.label}</p>
+            </div>
+            <h3>{pick.title}</h3>
+            <p>{pick.value}</p>
+          </article>
+        ))}
+      </div>
+      {sourceFact?.source_url && sourceFact.checked_on && (
+        <p class="ub-source-note">
+          Notes compiled from the Indonesian Ministry of Tourism and Creative Economy's Ubud destination page
+          on <a href={sourceFact.source_url} rel="nofollow noopener">indonesia.travel</a>, checked{' '}
+          <time datetime={sourceFact.checked_on}>{sourceFact.checked_on}</time>. Ticket prices and opening
+          hours are not claimed on this site because no official fee page was available on the check date.
+        </p>
+      )}
+    </section>
+
+    <div class="ub-cta-row">
+      <a class="jb-button jb-button--turmeric" href="/guides/ubud-culture-guide/">Read the culture guide</a>
+      <a class="jb-button jb-button--paper" href="/where-to-stay/">Choose where to stay</a>
+    </div>
+  </div>
   <InternalLinks currentPath="/things-to-do/" />
   <DecisionChainNav currentPath="/things-to-do/" />
 </BaseLayout>

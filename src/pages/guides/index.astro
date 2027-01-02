@@ -1,7 +1,8 @@
 ---
 /**
- * Guides index. Empty collection renders a quiet empty state — expected for a
- * blank skeleton; check.mjs does not require this page to list anything.
+ * Guides index. Ubud currently has one verified guide; the layout turns that
+ * single entry into an editorial feature and gives the next planning steps
+ * their own index rows so the page does not read as empty.
  */
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
@@ -13,23 +14,82 @@ const guides = (await getCollection('guides', ({ data }) => !data.draft)).sort(
   (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
 );
 const label = destination.name || site.name;
+const nextSteps = [
+  {
+    href: '/where-to-stay/',
+    title: 'Where to stay',
+    note: 'Compare the town core, valley edge and terrace villages before choosing a base.',
+  },
+  {
+    href: '/things-to-do/',
+    title: 'Things to do',
+    note: 'Six verified anchors, from the Campuhan ridge walk to Tegallalang and the market food list.',
+  },
+  {
+    href: '/getting-here/',
+    title: 'Getting here',
+    note: 'Airport, harbour and the shared hour-long road leg into Ubud.',
+  },
+];
 ---
 
-<BaseLayout title={`Guides — ${label}`} description={`Travel guides for ${label}.`} path="/guides/">
+<BaseLayout
+  title={`Guides — ${label}`}
+  description={`Verified Ubud field guides, including what Indonesia's national tourism ministry page confirms about the ridge walk, palace, temples, Monkey Forest, terraces and food.`}
+  path="/guides/"
+>
   <Breadcrumbs crumbs={[{ name: 'Guides' }]} />
-  <article class="prose guide-index">
-    <h1>Guides</h1>
+  <div class="guide-index">
+    <header class="ub-page-intro">
+      <p class="ub-kicker">Reading room · checked against the ministry page</p>
+      <h1>Ubud field guides</h1>
+      <p class="ub-page-intro__deck">
+        Each guide is built from a named official source and carries its check date. Where a price or hour
+        could not be confirmed, it stays out rather than being guessed.
+      </p>
+    </header>
+
     {guides.length === 0 ? (
       <p>No guides published yet.</p>
     ) : (
-      <ul class="guide-list">
-        {guides.map((g) => (
+      <section aria-label="Published guides">
+        {guides.map((g, index) => (
+          <a class="guide-feature" href={`/guides/${g.id}/`}>
+            <span class="guide-feature__index" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+            <div class="guide-feature__body">
+              <p class="ub-kicker">Field guide · {label}</p>
+              <h2>{g.data.title}</h2>
+              <p class="guide-feature__desc">{g.data.description}</p>
+              <div class="guide-feature__meta">
+                <span>{g.data.author ?? site.name}</span>
+                <span>
+                  Checked <time datetime={g.data.updated?.toISOString().slice(0, 10) ?? g.data.pubDate.toISOString().slice(0, 10)}>
+                    {(g.data.updated ?? g.data.pubDate).toISOString().slice(0, 10)}
+                  </time>
+                </span>
+              </div>
+              <span class="guide-feature__cta">Read the guide <span aria-hidden="true">→</span></span>
+            </div>
+          </a>
+        ))}
+      </section>
+    )}
+
+    <nav class="guide-next" aria-label="Keep planning">
+      <h2>Keep planning</h2>
+      <ul class="guide-next__list">
+        {nextSteps.map((step, index) => (
           <li>
-            <a href={`/guides/${g.id}/`}>{g.data.title}</a>
-            <p>{g.data.description}</p>
+            <a href={step.href}>
+              <span class="guide-next__index" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+              <span class="guide-next__copy">
+                <h3>{step.title}</h3>
+                <p>{step.note}</p>
+              </span>
+            </a>
           </li>
         ))}
       </ul>
-    )}
-  </article>
+    </nav>
+  </div>
 </BaseLayout>

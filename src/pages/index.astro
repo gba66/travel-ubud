@@ -26,10 +26,10 @@ import { getCollection } from 'astro:content';
 const sections = homeSections(theme.overrides.sectionOrder, site.archetype);
 
 const collections = [
-  { href: '/things-to-do/', label: 'Things to do' },
-  { href: '/where-to-stay/', label: 'Where to stay' },
-  { href: '/getting-here/', label: 'Getting here' },
-  { href: '/when-to-visit/', label: 'When to visit' },
+  { href: '/things-to-do/', label: 'Things to do', note: 'Six verified sights and the market food list' },
+  { href: '/where-to-stay/', label: 'Where to stay', note: 'Compare town core, valley edge and terrace villages' },
+  { href: '/getting-here/', label: 'Getting here', note: 'Airport, harbour and the shared road leg' },
+  { href: '/when-to-visit/', label: 'When to visit', note: 'What is verified about crowds, heat and pace' },
 ];
 
 const utility = destination.utility as {
@@ -75,7 +75,6 @@ const heroImage = destination.hero_image;
 const focal = heroImage?.focal_point ?? '50% 50%';
 const glanceItems = ((destination.at_a_glance ?? []) as { label: string; value: string }[]).slice(0, 4);
 const regions = (destination.regions ?? []) as { slug: string; name: string; summary: string }[];
-const regionImages: Record<string, { src: string; alt: string; width: number; height: number; credit: string; license: string; focal_point: string }> = {};
 ---
 
 <BaseLayout
@@ -133,33 +132,21 @@ const regionImages: Record<string, { src: string; alt: string; width: number; he
         <section class="home-destination" aria-label="Destination">
           <h2>About {destination.name}</h2>
           <ul class="region-grid">
-            {regions.map((r) => {
-              const img = regionImages[r.slug];
-              return (
-                <li>
-                  <a class="region-card" href={`/destinations/${r.slug}/`}>
-                    {img && (
-                      <figure class="region-card__media">
-                        <img
-                          src={img.src}
-                          alt={img.alt}
-                          width={img.width}
-                          height={img.height}
-                          loading="lazy"
-                          decoding="async"
-                          style={`object-position: ${img.focal_point};`}
-                        />
-                        <figcaption>{img.credit} · {img.license}</figcaption>
-                      </figure>
-                    )}
-                    <div class="region-card__body">
-                      <h3 class="region-card__name">{r.name}</h3>
-                      <p class="region-card__summary">{r.summary}</p>
-                    </div>
-                  </a>
-                </li>
-              );
-            })}
+            {regions.map((r, index) => (
+              <li>
+                <a class="region-card" href={`/destinations/${r.slug}/`}>
+                  <span class="region-card__index" aria-hidden="true">{String(index + 1).padStart(2, '0')} · Field region</span>
+                  <div class="region-card__body">
+                    <h3 class="region-card__name">{r.name}</h3>
+                    <p class="region-card__summary">{r.summary}</p>
+                    <span class="region-card__cta">
+                      Explore this side of Ubud
+                      <span aria-hidden="true">↗</span>
+                    </span>
+                  </div>
+                </a>
+              </li>
+            ))}
           </ul>
         </section>
       );
@@ -169,7 +156,12 @@ const regionImages: Record<string, { src: string; alt: string; width: number; he
           <h2>Plan your trip</h2>
           <div class="home-collections__grid">
             {collections.map((c) => (
-              <a class="card" href={c.href}>{c.label}</a>
+              <a class="card" href={c.href}>
+                <span class="home-collections__copy">
+                  <span class="home-collections__label">{c.label}</span>
+                  <span class="home-collections__note">{c.note}</span>
+                </span>
+              </a>
             ))}
           </div>
         </section>
